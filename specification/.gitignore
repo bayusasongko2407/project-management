@@ -1,0 +1,13 @@
+# Merge with starter gitignore, do not replace it
+.env
+.env.*
+!.env.example
+/vendor/
+/node_modules/
+/public/build/
+/storage/*.key
+/storage/logs/*
+/backups/
+*.sql.gz
+*.pem
+.DS_Store

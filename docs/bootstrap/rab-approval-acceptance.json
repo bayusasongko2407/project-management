@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-14",
+  "release": "2026.12.14-rab1",
+  "suite": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 148,
+    "passed": 148,
+    "assertions": 2337,
+    "duration_ms": 132921
+  },
+  "database": "MariaDB 10.11.10; engineering_test on disposable socket-only instance",
+  "command": "/www/server/php/83/bin/php scripts/test-mariadb.php",
+  "source_bootstrap": "original; no SQLite adapter",
+  "concurrency": "two independent PHP processes, 600 + 600 against cap 1000; one approval and one 422; allocated 600",
+  "ui_gate": {
+    "build": "PASS 3.39s",
+    "typescript": "PASS",
+    "format_lint": "PASS 97 files",
+    "url_react_ssr": "PASS 16 checks; not browser acceptance"
+  },
+  "contract": "PASS 138 operations / 1303 local references",
+  "shared_database_migrated": false,
+  "environment_changed": false,
+  "dependencies_changed": false,
+  "trial_read_only_counts": {
+    "users": 6,
+    "projects": 1,
+    "requests": 1,
+    "migrations": 30
+  },
+  "not_run": [
+    "real browser/keyboard/mobile",
+    "PHP-FPM",
+    "complete verify.sh dependency audit/install gate"
+  ],
+  "not_implemented": [
+    "DoA",
+    "SPP/PO Manager approval",
+    "actual-cost ledger",
+    "Non-PO flow",
+    "final BAST/signature/retention",
+    "department monitoring grants"
+  ],
+  "additional_checks": {
+    "php_lint": "PASS 16 changed files",
+    "pint": "PASS 15 relevant files",
+    "shell_syntax": "PASS provision-dev.sh",
+    "lockfiles": "unchanged",
+    "source_manifest": "576 source files; sha256sum --check --quiet PASS"
+  }
+}

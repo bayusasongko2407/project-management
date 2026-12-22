@@ -1,0 +1,9 @@
+# ADR-014 Pengujian teknis, UAT, dan punch list proyek
+
+Pada alur development, Leader dan Member yang ditugaskan mencatat uji teknis setelah proyek memiliki scope dan kriteria penerimaan terkonfirmasi. Catatan menyimpan kriteria saat pencatatan, tanggal, hasil, dan bukti privat. Leader memverifikasi catatan orang lain dengan bukti dari catatan tersebut atau menolak dengan alasan. Koreksi hasil dicatat sebagai hasil uji baru sehingga keputusan sebelumnya tetap tersedia.
+
+Leader dapat memublikasikan hasil uji lulus terverifikasi kepada Client proyek. Publikasi memuat kriteria dan ringkasan yang ditulis untuk Client. Hasil teknis internal, lampiran, dan punch list proyek tetap mengikuti izin internal. Setiap proyek memiliki satu pengajuan aktif. Client yang menjadi tujuan publikasi dapat mencatat lulus atau gagal. Peran ganda yang ikut mencatat, memverifikasi, atau mengajukan uji tidak dapat memutuskan UAT itu sendiri.
+
+UAT gagal memerlukan alasan dan sekurangnya satu temuan. Sistem membuat temuan terbuka dalam transaksi yang sama. Leader menetapkan Member aktif pada proyek dan tenggat, atau mencatat temuan teknis tambahan dari suatu catatan uji. Member yang ditugaskan mengunggah bukti baru dan mengajukan perbaikan. Leader memverifikasi atau mengembalikan perbaikan disertai alasan. Pengembalian membuka kembali temuan dan menyimpan bukti serta riwayat pengajuan sebelumnya.
+
+Pengajuan UAT ulang menggunakan catatan uji lulus yang dibuat setelah kegagalan terakhir dan ditinjau Leader. Pengajuan ulang menunggu perbaikan temuan kritis terverifikasi. Kesiapan prasyarat dihitung dari UAT terakhir yang lulus, ketiadaan temuan kritis terbuka, serta penetapan aset tidak relevan dengan alasan atau seluruh aset terkait telah terverifikasi. Endpoint kesiapan hanya membaca data. Status proyek, rilis BAST, dan tanda tangan mengikuti alur terpisah setelah keputusan dan prasyarat terkait tersedia.

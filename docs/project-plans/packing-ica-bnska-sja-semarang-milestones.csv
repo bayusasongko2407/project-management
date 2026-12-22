@@ -1,0 +1,11 @@
+milestone_code,title,wbs_code,planned_date,cumulative_percent,acceptance_criteria
+M01,Project Kick Off,1,2026-12-15,0,"Ruang lingkup, target penyelesaian, baseline jadwal, anggaran dan penanggung jawab proyek telah ditetapkan."
+M02,Site Survey Completed,1.1,2026-12-18,5,"Survei lokasi telah dilakukan dan hasil identifikasi area, kebutuhan mesin, serta utilitas telah didokumentasikan."
+M03,Engineering Completed,1,2026-12-23,10,"Spesifikasi teknis, layout mesin, kebutuhan utilitas dan rencana integrasi dengan line existing telah disetujui."
+M04,Purchase Order Issued,2.2,2026-12-30,25,"Purchase Order telah diterbitkan dan supplier telah mengonfirmasi spesifikasi, harga serta jadwal pengiriman."
+M05,Machine Ready for Delivery,2.4,2027-01-15,50,"Mesin dan peralatan pendukung telah diperiksa kelengkapannya, memenuhi spesifikasi teknis dan dinyatakan siap dikirim."
+M06,Machine Arrival & Site Readiness,3,2027-01-20,65,"Mesin telah diterima di SJA Semarang dalam kondisi baik, serta area instalasi dan utilitas pendukung telah siap digunakan."
+M07,Installation Completed,4,2027-01-25,80,"Instalasi mekanikal, elektrikal dan pneumatik telah selesai serta mesin telah terintegrasi dengan Line BNSKA R&G."
+M08,Performance Test Completed,5.3,2027-01-28,90,"Mesin lulus pengujian fungsi, keselamatan, kapasitas produksi, kestabilan operasi dan kualitas hasil pengemasan sesuai spesifikasi yang disetujui."
+M09,Commissioning Completed,5,2027-01-30,95,"Temuan punch list telah diselesaikan, pengujian akhir dinyatakan lulus, dan pelatihan operator serta maintenance telah dilaksanakan."
+M10,Project Handover,6,2027-01-31,100,"Mesin dinyatakan siap beroperasi, dokumen teknis dan garansi telah diserahkan, serta Berita Acara Serah Terima (BAST) telah ditandatangani."

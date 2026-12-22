@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-15",
+  "session": "20261215T010731Z-8c6adf21",
+  "source_release": "2026.12.15-handover1",
+  "documentation_only": true,
+  "manual_files": 20,
+  "roles": 8,
+  "workflow_cases": 52,
+  "troubleshooting_cases": 12,
+  "local_links": 185,
+  "fragments": 61,
+  "case_ids_and_five_required_sections": "PASS",
+  "role_keys_match_source": "PASS",
+  "protected_source_files_unchanged": 502,
+  "runtime_tests": "NOT RUN; no runtime changes",
+  "browser_walkthrough": "NOT RUN; documentation validation is not acceptance",
+  "roadmap": "30/44 (68.2%), unchanged"
+}

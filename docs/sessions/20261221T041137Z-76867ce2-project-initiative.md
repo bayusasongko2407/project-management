@@ -1,0 +1,7 @@
+# Revisi alur inisiatif Project · 21 Desember 2026
+
+Rilis `2026.12.21-project-initiative1` menerapkan D34 di source. Manager mencatat inisiatif, memilih Project Leader dan dapat mengganti penugasan atau membatalkan sebelum draf dibuat. Leader yang ditugaskan membuat dan mengajukan satu draf melalui halaman Project. Detail Project mencatat Manager sumber dan Leader pembuat. Manager sumber dapat memutuskan pengajuan Leader sesuai D15. Histori Project lama mempertahankan identitas dan status lama. Akun yang hanya memiliki role Administrator mendapat akses pemantauan.
+
+- MariaDB privat menjalankan 47 tes dengan 1.701 assertion. 46 lulus pada run pertama dan satu fixture lama memerlukan inisiatif. Uji ulang terarah setelah perbaikan fixture lulus 2 tes dengan 86 assertion. Tes mencakup satu Manager, batas penugasan, idempotensi dan persetujuan.
+- Playwright MCP pada fixture PHP-FPM dan TLS privat lulus untuk Manager mencatat inisiatif, Leader menyiapkan draf pada viewport 390×844 dan Manager sumber menyetujui. Build aktif, TypeScript, lint, 79 pemeriksaan SSR workspace, Pint dan cakupan kontrak 257 operasi/1.727 referensi lulus.
+- Cache aplikasi menunjukkan versi rilis. Pemeriksaan baca saja menunjukkan tabel inisiatif belum ada pada database aktif. Migrasi diuji pada MariaDB privat. UAT dan penerapan skema target masih terbuka. F5.1 Testing. Progres 78/93 (83,9%) keseluruhan dan 78/89 (87,6%) aktif.

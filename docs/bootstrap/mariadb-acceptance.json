@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-14",
+  "scope": "Implemented source suite on disposable native MariaDB; not complete product acceptance",
+  "server_version": "10.11.10-MariaDB",
+  "transport": "private Unix socket; networking disabled",
+  "database": "engineering_test",
+  "user": "engineering_test",
+  "environment_files_modified": false,
+  "source_bootstrap": "vendor/autoload.php; original EngineeringRefreshDatabase guard; no SQLite adapter",
+  "command": "/www/server/php/83/bin/php scripts/test-mariadb.php",
+  "suite": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 138,
+    "passed": 138,
+    "assertions": 2187,
+    "duration_ms": 110632
+  },
+  "engine_checks": [
+    "DECIMAL precision",
+    "transaction rollback",
+    "UNIQUE constraint",
+    "CHECK constraint",
+    "independent-connection row lock timeout and release"
+  ],
+  "manual_trial_same_server_bootstrap_rejected": true,
+  "manual_trial_counts_before": {
+    "tables": 63,
+    "users": 6,
+    "engineering_projects": 1,
+    "engineering_requests": 1,
+    "migrations": 30
+  },
+  "manual_trial_counts_after": {
+    "tables": 63,
+    "users": 6,
+    "engineering_projects": 1,
+    "engineering_requests": 1,
+    "migrations": 30
+  },
+  "private_server_stopped_and_runtime_removed": true,
+  "additional_checks": {
+    "pint": "PASS",
+    "php_lint_changed_files": "PASS",
+    "verify_sh_syntax": "PASS",
+    "api_contract": "PASS: 133 operations / 1256 local references"
+  },
+  "not_run": [
+    "business-specific concurrent registration/allocation scenarios",
+    "browser desktop/mobile/keyboard",
+    "PHP-FPM",
+    "full verify.sh including dependency audits/build"
+  ],
+  "open_decisions": [
+    "D11",
+    "D15",
+    "D16",
+    "D17"
+  ]
+}

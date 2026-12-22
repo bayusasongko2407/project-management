@@ -1,0 +1,166 @@
+--- a/resources/js/components/engineering/project-planning.tsx
++++ b/resources/js/components/engineering/project-planning.tsx
+@@ -16,7 +16,7 @@
+     parent_id: string | null;
+     version: number;
+ };
+-type Task = {
++export type Task = {
+     id: string;
+     title: string;
+     wbs_id: string;
+@@ -536,7 +536,7 @@
+     );
+ }
+ 
+-function TaskDetail({
++export function TaskDetail({
+     task,
+     me,
+     editable,
+--- a/resources/js/components/engineering/my-work.tsx
++++ b/resources/js/components/engineering/my-work.tsx
+@@ -0,0 +1,78 @@
++import { useEffect, useState } from 'react';
++import { api } from '@/api/engineering';
++import type { Me, Result } from '@/api/engineering';
++import { TaskDetail } from '@/components/engineering/project-planning';
++import type { Task } from '@/components/engineering/project-planning';
++import { Button } from '@/components/ui/button';
++
++export type WorkMode = 'assigned' | 'team' | 'review';
++type WorkTask = Task & { project_id: string; project_name: string; project_status: string; can_edit: boolean; is_overdue: boolean };
++const states: Record<string, string> = { open: 'Semua yang belum selesai', todo: 'Belum mulai', in_progress: 'Dalam pengerjaan', pending_review: 'Menunggu verifikasi', completed: 'Selesai' };
++const dates = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeZone: 'Asia/Jakarta' });
++
++export default function MyWork({ me, initialMode }: { me: Me; initialMode: WorkMode }) {
++    const [mode, setMode] = useState<WorkMode>(initialMode);
++    const [status, setStatus] = useState('open');
++    const [overdue, setOverdue] = useState(false);
++    const [page, setPage] = useState(1);
++    const [result, setResult] = useState<Result<WorkTask[]>>();
++    const [selected, setSelected] = useState<WorkTask>();
++    const [revision, setRevision] = useState(0);
++    const [loading, setLoading] = useState(true);
++    const [busy, setBusy] = useState(false);
++    const [error, setError] = useState('');
++    const [notice, setNotice] = useState('');
++    const modes: { key: WorkMode; label: string; allowed: boolean }[] = [
++        { key: 'assigned', label: 'Tugas saya', allowed: me.roles.includes('project_member') && me.permissions.includes('tasks.update_own') },
++        { key: 'team', label: 'Tugas tim', allowed: me.roles.includes('project_leader') && me.permissions.includes('tasks.manage') },
++        { key: 'review', label: 'Perlu verifikasi', allowed: me.roles.includes('project_leader') && me.permissions.includes('tasks.verify') },
++    ];
++    useEffect(() => {
++        let active = true;
++        api<WorkTask[]>(`my-tasks?mode=${mode}&status=${status}&overdue=${overdue ? 1 : 0}&page=${page}`).then(response => {
++            if (active) {
++                if (response.meta && page > response.meta.last_page) setPage(response.meta.last_page);
++                setResult(response);
++            }
++        }).catch(cause => { if (active) setError(cause instanceof Error ? cause.message : 'Pekerjaan gagal dimuat.'); })
++          .finally(() => { if (active) setLoading(false); });
++        return () => { active = false; };
++    }, [mode, status, overdue, page, revision]);
++    function reload() { setLoading(true); setError(''); setSelected(undefined); setRevision(value => value + 1); }
++    function filter() { setPage(1); reload(); }
++    async function save(path: string, body: object, method = 'POST') {
++        if (busy) return;
++        setBusy(true); setError(''); setNotice('');
++        try { await api(path, method, body); setNotice('Perubahan pekerjaan tersimpan.'); reload(); }
++        catch (cause) { setError(cause instanceof Error ? cause.message : 'Pekerjaan gagal disimpan.'); }
++        finally { setBusy(false); }
++    }
++    function versionChanged(version: number) {
++        setSelected(current => current ? { ...current, version } : current);
++        setResult(current => current && selected ? { ...current, data: current.data.map(task => task.id === selected.id ? { ...task, version } : task) } : current);
++    }
++    return <section className="space-y-5">
++        <div><h2 className="text-xl font-semibold">Pekerjaan Saya</h2><p className="mt-1 text-sm text-muted-foreground">Tugas dan laporan dari proyek yang ditugaskan kepada Anda.</p></div>
++        <div className="flex flex-wrap gap-2">{modes.filter(item => item.allowed).map(item => <Button key={item.key} variant={mode === item.key ? 'default' : 'outline'} disabled={busy} onClick={() => { setMode(item.key); filter(); }}>{item.label}</Button>)}</div>
++        <div className="flex flex-wrap items-center gap-4">
++            {mode !== 'review' && <label className="text-sm">Status<select className="ml-2 rounded-md border bg-background p-2" value={status} onChange={e => { setStatus(e.target.value); filter(); }}>{Object.entries(states).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label>}
++            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={overdue} onChange={e => { setOverdue(e.target.checked); filter(); }} />Lewat tenggat</label>
++        </div>
++        {error && <p role="alert" className="rounded-lg border border-red-300 p-3 text-sm text-red-700">{error} <Button variant="outline" onClick={reload}>Muat ulang</Button></p>}
++        {notice && <p role="status" className="text-sm">{notice}</p>}
++        {loading && <p role="status">Memuat pekerjaan…</p>}
++        {!loading && !error && result?.data.length === 0 && <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">Tidak ada pekerjaan yang sesuai dengan pilihan ini.</p>}
++        <div className="grid gap-3">{result?.data.map(task => <article key={task.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-5">
++            <div><p className="text-xs text-muted-foreground">{task.project_name} · {task.wbs_label}</p><h3 className="mt-1 font-semibold">{task.title}</h3><p className="mt-2 text-sm text-muted-foreground">{states[task.status] ?? task.status} · {task.assignee_name} · Tenggat {dates.format(new Date(task.due_date))}</p>{task.is_overdue && <p className="mt-1 text-sm font-medium text-amber-700">Lewat tenggat</p>}</div>
++            <Button variant="outline" disabled={loading || busy} onClick={() => setSelected(task)}>Buka pekerjaan</Button>
++        </article>)}</div>
++        {result?.meta && result.meta.last_page > 1 && <nav className="flex items-center gap-3" aria-label="Halaman pekerjaan">
++            <Button variant="outline" disabled={loading || busy || page <= 1} onClick={() => { setPage(page - 1); reload(); }}>Sebelumnya</Button>
++            <span className="text-sm">{page} / {result.meta.last_page}</span>
++            <Button variant="outline" disabled={loading || busy || page >= result.meta.last_page} onClick={() => { setPage(page + 1); reload(); }}>Berikutnya</Button>
++        </nav>}
++        {selected && <div className="space-y-3"><div className="flex items-center justify-between"><p className="text-sm font-medium">{selected.project_name}</p><Button variant="ghost" disabled={busy} onClick={() => setSelected(undefined)}>Tutup detail</Button></div>
++            <TaskDetail key={selected.id} task={selected} me={me} editable={selected.can_edit} leader={mode !== 'assigned'} save={save} updateVersion={versionChanged} busy={busy} />
++        </div>}
++    </section>;
++}
+--- a/app/Http/Controllers/Api/V1/ProjectTaskController.php
++++ b/app/Http/Controllers/Api/V1/ProjectTaskController.php
+@@ -40,6 +40,52 @@
+         return ProjectPlanController::collection($tasks, fn (EngineeringTask $task) => $this->task($task, $internal));
+     }
+ 
++    public function workQueue(Request $request): JsonResponse
++    {
++        $user = $request->user();
++        Access::require($user, 'projects.view');
++        $input = $request->validate($this->pagination() + [
++            'mode' => ['sometimes', 'in:assigned,team,review'],
++            'status' => ['sometimes', 'in:open,todo,in_progress,pending_review,completed'],
++            'overdue' => ['sometimes', 'boolean'],
++        ]);
++        $mode = $input['mode'] ?? ($user->hasRole('project_member') ? 'assigned' : 'team');
++        $permission = match ($mode) {
++            'assigned' => 'tasks.update_own', 'review' => 'tasks.verify', default => 'tasks.manage',
++        };
++        Access::require($user, $permission);
++        abort_unless($user->hasRole($mode === 'assigned' ? 'project_member' : 'project_leader'), 403);
++        $query = PlanningAccess::tasks($user)->join('engineering_projects as project', 'project.id', '=', 'engineering_tasks.project_id')
++            ->with(['assignee:id,name', 'wbs:id,code,title']);
++        if ($mode === 'assigned') {
++            $query->where('engineering_tasks.assignee_id', $user->id)
++                ->whereIn('engineering_tasks.project_id', DB::table('engineering_project_members')->where('user_id', $user->id)->select('project_id'));
++        } else {
++            $query->where('project.leader_id', $user->id)->with('predecessors:id,title');
++        }
++        $status = $mode === 'review' ? 'pending_review' : ($input['status'] ?? 'open');
++        $query->when($status === 'open', fn ($q) => $q->where('engineering_tasks.status', '!=', 'completed'),
++            fn ($q) => $q->where('engineering_tasks.status', $status));
++        if ($mode === 'review') {
++            $query->where('engineering_tasks.assignee_id', '!=', $user->id);
++        }
++        $today = now('Asia/Jakarta')->toDateString();
++        if ($input['overdue'] ?? false) {
++            $query->where('engineering_tasks.due_date', '<', $today)->where('engineering_tasks.status', '!=', 'completed');
++        }
++        $tasks = $query->orderBy('engineering_tasks.due_date')->orderBy('engineering_tasks.id')->paginate($input['per_page'] ?? 25, [
++            'engineering_tasks.*', 'project.name as project_name', 'project.status as project_status',
++        ]);
++
++        return ProjectPlanController::collection($tasks, fn (EngineeringTask $task) => $this->task($task, $mode !== 'assigned') + [
++            'project_id' => (string) $task->project_id, 'project_name' => $task->project_name,
++            'project_status' => $task->project_status,
++            'can_edit' => in_array($task->project_status, ['planning', 'ready_to_execute', 'in_progress'], true)
++                && ($mode === 'assigned' || (int) $task->assignee_id !== (int) $user->id),
++            'is_overdue' => $task->status !== 'completed' && $task->due_date < $today,
++        ]);
++    }
++
+     public function create(Request $request): JsonResponse
+     {
+         $input = $request->validate($this->fields() + ['project_id' => ['required', 'integer', 'min:1']]);
+--- a/routes/engineering-api.php
++++ b/routes/engineering-api.php
+@@ -55,6 +55,7 @@
+     Route::get('projects/{id}/wbs', [ProjectPlanController::class, 'wbs'])->whereNumber('id');
+     Route::post('projects/{id}/wbs', [ProjectPlanController::class, 'createWbs'])->whereNumber('id');
+     Route::patch('wbs/{id}', [ProjectPlanController::class, 'updateWbs'])->whereNumber('id');
++    Route::get('my-tasks', [ProjectTaskController::class, 'workQueue']);
+     Route::get('tasks', [ProjectTaskController::class, 'index']);
+     Route::post('tasks', [ProjectTaskController::class, 'create']);
+     Route::patch('tasks/{id}', [ProjectTaskController::class, 'update'])->whereNumber('id');

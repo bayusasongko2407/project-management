@@ -1,0 +1,344 @@
+RENCANA MITIGASI DAN INSTRUKSI PERBAIKAN HASIL REVIEW DOKUMENTASI
+ENGIBOARD — 16 Desember 2026
+
+Sumber laporan: docs/markdown-review-claude.txt
+Acuan aktif: AGENTS.md, docs/DECISIONS.md, ADR-030 dan ADR-038–ADR-041.
+Workspace: /www/wwwroot/project-management
+Status: RENCANA TINDAKAN; perbaikan temuan belum dijalankan oleh dokumen ini.
+Otorisasi sesi penyusunan: membuat rencana TXT dan catatan koordinasi wajib.
+
+1. TUJUAN DAN BATAS PEKERJAAN
+
+Menangani seluruh C1–C4, H1–H8, M1–M8, L1–L5 dan A1–A7 dalam
+laporan, dengan bukti verifikasi dan kriteria penutupan yang dapat ditinjau.
+Label prioritas mengikuti laporan awal; validitas setiap temuan tetap harus
+dicocokkan dengan isi berkas terkini, bukan diterima otomatis dari kutipan.
+Nomor baris laporan hanya petunjuk karena dapat berubah setelah penyuntingan.
+
+Pisahkan tiga hasil: dokumentasi target yang konsisten, catatan source legacy
+yang jujur, dan implementasi runtime yang masih menjadi backlog tersendiri.
+Penutupan temuan dokumentasi tidak membuktikan aplikasi aman/siap digunakan
+pada scope baru dan tidak menaikkan task bisnis menjadi Completed.
+
+Jangan menulis ulang specification/, memindahkan skill lama, atau menerapkan
+banner ke referensi asli secara massal. Gunakan overlay/peta supersession di
+docs/ dan peringatan pada entrypoint aktif. Jika perubahan referensi asli
+kelak diinginkan, rumuskan usulan terpisah sesuai instruksi pengguna terbaru.
+spec/ berbeda dari specification/: periksa fungsi konsumsi spec/ sebelum
+mengubah JSON agar input mesin dan dokumentasi tidak kehilangan keterlacakan.
+
+Tidak termasuk eksekusi rencana ini: perubahan aplikasi, migration, seed,
+permission runtime, akun, data trial, konfigurasi, dependency dan lockfile.
+Jangan mengaktifkan PO/Receipt, fallback manual, akses Client ke Project/BAST,
+tanda tangan OPE atau fitur finansial hanya karena dokumentasi diperbaiki.
+
+2. ATURAN TARGET YANG WAJIB DIPERTAHANKAN
+
+- D31: OPE dan Project independen; tidak ada konversi, parent-child,
+  referensi wajib atau pencampuran data/history bisnis.
+- D34/D15: Manager, Leader atau user berizin dapat membuat Project Draft;
+  keputusan Manager, penunjukan Leader dan nomor resmi adalah tahap terpisah;
+  no-self-approval tetap berlaku, termasuk akun multi-role.
+- D02/D31/D40: Client hanya OPE miliknya. Tidak ada akses Project, Budget
+  Project, SPP/PO, UAT Project, Project BAST maupun BAST OPE untuk Client.
+  BAST OPE hanya lihat/unggah oleh Engineering berwenang; jangan menebak
+  tanda tangan, penerimaan, persetujuan atau grant seluruh user Engineering.
+- D09/D39: Actual tetap berbasis PO berwenang sesuai versi/approval;
+  integrasi PO/Receipt Deferred dan Disabled default, tanpa fallback manual.
+  Data belum tersinkron bukan nol dan bukan bukti tidak ada transaksi.
+  Core Engineering tidak bergantung pada aktivasi integrasi.
+- D32/D36/D38: alokasi Budget resmi terpisah dari estimasi material RAB;
+  harga kosong bukan nol; bobot hierarkis, manual tersedia, otomatis saran;
+  SPP merupakan pencatatan fakta eksternal dan revisi menjaga snapshot.
+- D35/D37: nomor configurable dan berhistori; default Engineering memakai
+  SJA-I → Operational → Engineering, tanpa Plant Sepanjang duplikat.
+- Tidak ada role/posting Finance; Cost Control adalah Engineering Analyst.
+- D41: progres memakai roadmap v2, bukan angka historis roadmap v1.
+
+3. URUTAN PELAKSANAAN
+
+Tahap 0 — Verifikasi dan persiapan, sebelum menyunting.
+  a. Baca handoff, notes, collaboration, README, decisions, roadmap, progress,
+     source scope, indeks SKILL.md, skill terkait dan ADR modul.
+  b. Jalankan status helper sesi; bila bebas, start dengan alias dan tugas.
+     Satu penulis aktif; jangan membuat salinan workspace atau recover tanpa
+     konfirmasi operator bahwa proses tulis lama sudah berhenti.
+  c. Catat baseline checksum berkas terdampak, specification/, lockfile dan
+     source runtime tanpa membaca/menyalin rahasia. Gunakan rg untuk mencari
+     kutipan dan semua rujukannya; pastikan path sebenarnya di docs/.
+  d. Buat register tindak lanjut di docs/ berisi ID, status validasi, keputusan
+     acuan, path, tindakan, PIC, hasil verifikasi dan risiko tersisa.
+     Status: Belum Diverifikasi / Valid / Sebagian Valid / Tidak Berlaku,
+     kemudian Direncanakan / Diperbaiki / Terverifikasi / Ditunda Beralasan.
+     Jangan mengubah laporan audit asli sebagai cara menutup temuan.
+
+Tahap 1 — C1–C4 dan H1: koreksi target/schema/permission/API/workflow.
+Tahap 2 — H2–H8, M1–M2: overlay baseline dan perbaikan discovery AI.
+Tahap 3 — M3–M8: sinkronisasi roadmap, scope dan penanda riwayat.
+Tahap 4 — A1–A7: backlog desain/keputusan dengan batas dampak eksplisit.
+Tahap 5 — seluruh ID: verifikasi, catatan hasil, manifest, checkpoint, finish.
+Setiap tahap dapat ditinjau sendiri; task runtime tetap mengikuti roadmap v2.
+
+4. INSTRUKSI PER TEMUAN KRITIS
+
+C1 — docs/DATABASE_SCHEMA.md
+  Risiko: desain baru menghidupkan kembali konversi OPE menjadi Project.
+  Tindakan: pisahkan bagian skema target dari skema source legacy. Pada target,
+  hapus projects.request_id, unique request_id dan kardinalitas Request 1→1
+  Project. Nyatakan agregat, approval, nomor, BAST dan history independen.
+  Periksa juga project_clients, client_confirmed_at/by dan tabel lama terkait;
+  labeli sebagai legacy bila bukan target. Jangan sekadar menghapus satu FK
+  lalu membiarkan akses Client/konfirmasi scope menjadi aturan target.
+  Bukti tutup: target konsisten dengan modul OPE/Project dan ADR-041; struktur
+  source lama tetap dijelaskan jujur; tidak ada migration atau penghapusan data.
+
+C2 — docs/ROLE_PERMISSION_MATRIX.md
+  Risiko: draft hanya EA atau create draft dianggap memberi hak approval.
+  Tindakan: pisahkan kapabilitas create draft, submit, approve, assign Leader,
+  edit header approved dan penerbitan nomor. Nyatakan Manager/Leader/user
+  berizin untuk draft, scope penugasan dan no-self-approval. Permission baru
+  yang namanya belum disepakati harus ditandai usulan desain, bukan runtime.
+  Jangan otomatis memberi grant draft kepada semua user atau role Client.
+  Bukti tutup: matriks, modul Project dan acceptance sejalan; registration
+  legacy ditandai; tidak ada grant/seed/role runtime yang diubah.
+
+C3 — docs/api/endpoints.csv dan docs/api/README.md
+  Risiko: katalog planned dianggap kontrak target konversi Request→Project.
+  Tindakan: periksa setiap baris dan konsumennya terlebih dahulu; jangan
+  melabeli seluruh baris 18–27 secara buta karena operasi baca bisa masih
+  relevan untuk source legacy. Tambahkan lifecycle serta acuan keputusan
+  dengan definisi target/legacy/superseded. Pisahkan lifecycle desain dari
+  status implementasi planned/implemented dan dari status deprecation runtime.
+  Tandai konversi approved request→Project sebagai superseded/non-target.
+  Sediakan inventaris usulan OPE dan Project draft/approval independen dengan
+  route/permission belum final dilabeli proposed. Tidak mengklaim route tersedia.
+  Pertahankan kontrak implemented sebagai deskripsi source aktual dan tulis
+  gap target; jangan memalsukannya agar tampak sesuai keputusan baru.
+  Bukti tutup: CSV dapat diparse, kolom konsisten, consumer yang ditemukan
+  diperiksa, README menjelaskan lifecycle dan target tidak memuat konversi.
+
+C4 — docs/BUSINESS_WORKFLOW.md
+  Risiko: kebijakan Actual dianggap menunggu integrasi atau data kosong = nol.
+  Tindakan: pisahkan prinsip Actual PO dari ketersediaan data/integrasi.
+  Contoh arah redaksi: Actual memakai PO berwenang sesuai approval/versi;
+  integrasi Deferred/Disabled tanpa fallback manual; ketiadaan sinkronisasi
+  dinyatakan sebagai keterbatasan data, bukan transaksi nihil. Penghitungan
+  operasional hanya boleh memakai sumber sah yang benar-benar tersedia.
+  Jangan mengusulkan jalur input PO lain untuk mengatasi integrasi disabled.
+  Bukti tutup: konsisten dengan D09/D39 dan tanpa dependency core Engineering.
+
+5. INSTRUKSI PER TEMUAN HIGH
+
+H1 — spec/permissions.json dan spec/README.md
+  Verifikasi siapa yang membaca JSON: generator, test, dokumentasi atau runtime.
+  Jika murni usulan target, rekonsiliasi grant Client Project/scope/UAT/BAST,
+  hapus duplikasi client dan dokumentasikan D02/D31/D40. Bila perlu dukungan
+  source legacy, pisahkan representasi legacy dari target dengan penanda jelas;
+  jangan memutus consumer atau menafsirkan perubahan JSON sebagai perubahan
+  otorisasi runtime. BAST OPE memiliki scope Engineering tersendiri.
+  Bukti tutup: JSON valid, grant target Client hanya sesuai OPE miliknya,
+  consumer terdampak teridentifikasi dan keterbatasan runtime dicatat.
+
+H2 — specification/docs/modules/client-request-project.md
+  Pertahankan asli. Buat entri overlay di docs/ yang menunjuk path ini dan
+  menyatakan konversi/akses Project Client digantikan D31/D40; arahkan ke
+  docs/modules/client-request-project.md dan modul OPE aktif yang diverifikasi.
+  Bukti tutup: entrypoint aktif mengarahkan pembaca ke overlay; checksum asli sama.
+
+H3 — specification/docs/BUSINESS_WORKFLOW.md
+  Overlay menjelaskan alur EA/konversi serta akses Client Project/UAT/BAST
+  merupakan baseline lama. Arahkan ke docs/BUSINESS_WORKFLOW.md dan D02/D31/D40.
+  Bukti tutup: tidak ada pengesahan akses Client dari baseline; asli tidak berubah.
+
+H4 — specification/.agents/skills/engineering-procurement/SKILL.md,
+      specification/.agents/skills/engineering-approval/SKILL.md,
+      specification/docs/modules/spp.md
+  Overlay menandai no SPP approval / D15 pending sebagai aturan lama yang
+  digantikan D12/D15/D38. Bedakan persetujuan internal dan fakta SPP eksternal;
+  jangan menambah tahap approval baru atau role Admin SPP tanpa pemetaan izin.
+  Bukti tutup: panduan aktif tidak membuka ulang D12/D15; referensi asli utuh.
+
+H5 — specification/docs/modules/procurement-po.md
+  Overlay menandai input manual PO/Receipt sebagai baseline source, bukan target;
+  D39 Deferred/Disabled dan larangan fallback mendahului instruksi skill lama.
+  Bukti tutup: panduan aktif tidak menyuruh input/sync saat disabled.
+
+H6 — specification/docs/modules/budget.md,
+      specification/.agents/skills/engineering-wbs-rab/SKILL.md,
+      specification/docs/modules/wbs-tasks.md
+  Overlay memetakan D32/D36/D38: alokasi vs RAB, satu RAB/Project/Tahun,
+  harga opsional, multi-SPP parsial, snapshot/review revisi, bobot akar/lokal
+  100%, efektif perkalian jalur, draft incomplete dan aktivasi baseline.
+  Bukti tutup: tiap konsep menunjuk modul aktif; tidak menghitung RAB sebagai
+  alokasi/actual atau menjadikan saran bobot otomatis kewajiban.
+
+H7 — specification/AGENTS.md dan specification/docs/DECISIONS.md
+  Pertahankan salinan canonical historis beserta konteks relative link-nya.
+  Pada entrypoint aktif/overlay tegaskan docs/DECISIONS.md di root workspace
+  adalah register aktif, D31–D41 mengungguli baseline, D12/D15 telah disahkan.
+  Jangan menganggap relative docs/ di specification menunjuk register aktif.
+  Bukti tutup: navigasi aktif tidak memberi dua sumber keputusan setara.
+
+H8 — specification/SKILL.md dan discovery skill domain
+  Tambahkan rujukan overlay serta precedence D31–D41/ADR-041 pada indeks root
+  SKILL.md dan panduan sesi aktif bila belum cukup eksplisit. Petakan bagian
+  skill lama yang konflik; jangan menyalin seluruh skill atau mengubah aslinya.
+  Bukti tutup: jalur masuk AI aktif membaca precedence sebelum instruksi lama.
+
+6. INSTRUKSI PER TEMUAN MEDIUM
+
+M1 — README.specification.md
+  Verifikasi statusnya sebagai salinan historis di root; beri label riwayat
+  dan arahkan ke README.md/AGENTS.md/docs/DECISIONS.md aktif. Audit relative
+  link agar tujuan aktif dan tujuan baseline disebut jelas. Asli di
+  specification/ tetap dipertahankan. Tutup setelah navigasi tidak ambigu.
+
+M2 — .github/copilot-instructions.md
+  Selaraskan ke indeks SKILL.md root, skill teknis docs/skills/ dan domain
+  specification/.agents/skills/ dengan precedence aktif. Pertahankan instruksi
+  existing yang relevan; jangan menghapus berkas hanya karena path lama salah.
+  Tutup setelah seluruh path dapat ditemukan tanpa mengklaim discovery otomatis.
+
+M3 — docs/ROADMAP_BASELINE.md
+  Tinjau istilah Client Request/PO manual per konteks. Pada target gunakan OPE
+  dan larangan manual fallback; pada kolom bukti source biarkan istilah lama
+  dengan label legacy. Jangan replace global atau mengubah ID/status/task count
+  hanya karena redaksi diperjelas. Tutup dengan jumlah status/denominator benar.
+
+M4 — docs/DEVELOPMENT_PROGRESS.md
+  Pertahankan kronologi dan angka 18/44 dst. sebagai bukti historis. Perjelas
+  batas bagian bertanggal/roadmap v1 bila header global belum mencukupi;
+  tidak harus menambahkan banner berulang ke setiap paragraf. Tautkan roadmap
+  v2 sebagai progres sekarang. Tutup setelah angka lama tidak terbaca sebagai
+  progres scope terbaru dan hasil tes lama tidak dianggap acceptance baru.
+
+M5 — docs/SOURCE_SCOPE.md
+  Tambahkan pemetaan source legacy → target → D/ADR → gap implementasi untuk
+  Client Project access, PO/Receipt manual dan alur BAST/UAT yang terdampak.
+  Jangan mengubah klaim source menjadi fitur target yang sudah tersedia.
+  Cocokkan klaim spesifik dengan handoff terbaru; status migration trial jangan
+  diasumsikan seragam dari laporan rilis lama. Tutup setelah perbedaan eksplisit.
+
+M6 — docs/CHANGELOG.md, docs/ASSET_COST_IMPLEMENTATION.md,
+      docs/CODEX_MCP_SETUP.md, docs/HANDOVER_IMPLEMENTATION.md
+  Pastikan path aktual; labeli 27/44 atau 30/44 sebagai roadmap v1 pada
+  konteks rilisnya, arahkan ke baseline v2 tanpa mengganti angka sejarah.
+  Tutup setelah tidak ada angka historis yang diklaim progres sekarang.
+
+M7 — docs/VALIDATION.md
+  Beri penanda snapshot validasi historis bertanggal; pertahankan PASS/NOT RUN
+  dan keterbatasan aslinya. Nyatakan bukan acceptance seluruh scope D41.
+  Tutup setelah versi, tanggal, jenis verifikasi dan batas berlaku jelas.
+
+M8 — README.md
+  Pisahkan ringkasan target terkini dari rilis source historis, tautkan register,
+  roadmap dan SOURCE_SCOPE. Hindari klaim readiness/migration global yang tidak
+  cocok catatan terbaru. Tutup setelah pembaca dapat membedakan keputusan,
+  source tersedia, schema trial diterapkan dan acceptance yang belum dijalankan.
+
+7. DISPOSISI TEMUAN LOW
+
+L1: gunakan docs/decisions/ untuk ADR, bukan docs/adr/. Perbaiki hanya jika
+    ditemukan rujukan aktif salah; asumsi reviewer saja tidak memerlukan edit.
+L2: arsip roadmap bertanggal tetap dipertahankan; tidak perlu koreksi isi.
+L3: closed_snapshot_pending adalah status sah; lampirkan snapshot asli bila
+    tersedia, jangan mengubah status menjadi lengkap dengan ringkasan lokal.
+L4: pertahankan protokol single writer; tidak perlu perubahan tanpa bukti drift.
+L5: root SKILL.md sudah mengarahkan skill dengan benar; tambahkan tautan overlay
+    hanya untuk mitigasi H8, tanpa mengklaim indeks sebelumnya rusak.
+Penutupan L1–L5 boleh berupa Terverifikasi/tanpa perubahan dengan alasan.
+
+8. PENANGANAN AMBIGUITAS / BACKLOG KEPUTUSAN
+
+A1 — NB/ENG/B1ENG (D29)
+  Pertahankan status istilah belum dikonfirmasi; catat pertanyaan spesifik ke
+  pihak bisnis yang memahami Budget Code. Jangan mengarang arti, menambah
+  role Finance atau memblokir core Engineering. Tutup setelah jawaban pengguna
+  tercatat pada register dan contoh/validator terkait direkonsiliasi.
+
+A2 — ukuran/jumlah lampiran (D40)
+  Labeli angka sebagai rekomendasi awal, bukan batas resmi. Catat kebutuhan
+  konfigurasi Admin, default yang harus ditetapkan dan batas infrastruktur
+  yang perlu diuji. Jangan menerapkan hard limit baru dari audit ini.
+  Tutup desain setelah nilai/default disepakati; penerapan memerlukan tes lain.
+
+A3 — review dampak revisi RAB/SPP (D38)
+  Susun usulan aktor/permission Admin SPP (bukan otomatis role baru), antrean,
+  status, snapshot, alasan, bukti tindak lanjut eksternal, notifikasi dan SLA.
+  Versi lama tetap aktif sampai dampak dikonfirmasi; jangan menimpa fakta SPP.
+  Detail operasional yang belum disahkan ditandai usulan. Tidak mengulang
+  pengesahan prinsip D38 yang sudah final.
+
+A4 — readiness/security gate integrasi (D39)
+  Buat rancangan checklist: otorisasi aktivasi Admin, hak minimum/kredensial
+  privat, sumber/mapping, idempotensi/duplikasi, revisi/cancel, rekonsiliasi,
+  history, status data belum lengkap, pengujian failure/retry, disable/rollback
+  dan acceptance independensi core. Tentukan bukti dan PIC sebelum enabled.
+  ADR tambahan hanya jika memperkenalkan keputusan arsitektur baru; tidak
+  wajib hanya untuk menduplikasi ADR-041. Integrasi tetap Deferred/Disabled.
+
+A5 — history konfigurasi numbering (D35)
+  Desain versi konfigurasi, aktor/alasan/tanggal efektif, snapshot konfigurasi
+  saat penerbitan, audit preview/perubahan, keunikan konkuren dan nomor batal
+  tidak digunakan ulang. Nomor lama tidak diterbitkan ulang akibat perubahan.
+  Pisahkan prinsip sudah final dari detail schema/API yang masih usulan.
+
+A6 — istilah roadmap
+  Ditangani bersama M3. Jangan membuka keputusan bisnis baru hanya untuk
+  penggantian istilah; pastikan label legacy pada evidence source dipertahankan.
+
+A7 — nasib skill lama
+  Ditangani H2–H8 melalui overlay/precedence entrypoint aktif. Pilihan saat ini
+  mempertahankan specification asli; tidak memerlukan pengarsipan/pengubahan
+  massal. Catat risiko pembaca yang membuka skill lama secara langsung dan
+  arahkan semua entrypoint yang dikelola ke indeks aktif terlebih dahulu.
+
+9. VERIFIKASI DAN KRITERIA SELESAI
+
+Untuk perbaikan dokumentasi:
+  1. Cocokkan seluruh ID dengan register tindakan; setiap ID memiliki disposisi,
+     bukti sebelum/sesudah dan alasan jika ditunda/tidak berlaku.
+  2. Periksa konsistensi lintas schema, workflow, permission, API, modul,
+     acceptance, manual, roadmap dan entrypoint AI. Jika ditemukan drift lain
+     yang sama akar masalahnya, catat sebagai temuan tambahan terpisah.
+  3. Validasi JSON/CSV bila berubah dan consumer yang benar-benar menggunakan
+     berkas tersebut; jangan hanya memeriksa sintaks lalu menyatakan kontrak aman.
+  4. Periksa tautan lokal termasuk anchor/reference-style/absolute lokal bila
+     didukung pemeriksa. Laporkan cakupan persis; 1.206 link/0 missing pada
+     audit awal hanya hasil historis dengan batasan, bukan hasil sesi perbaikan.
+     URL eksternal tidak perlu diakses bila pekerjaan tidak memerlukannya.
+  5. Pastikan specification asli, source runtime, environment dan lockfile tetap
+     sesuai baseline perubahan dokumentasi; jangan memasukkan rahasia ke hash
+     paket/laporan. Tinjau diff berkas yang benar-benar disentuh.
+  6. Hitung ulang roadmap tanpa mengganti status tanpa bukti: baseline saat
+     rencana disusun 90 task; Completed 8, Implemented 8, Testing 2,
+     Needs Revision 18, Not Started 50, Blocked 0, Deferred 4, Cancelled 0.
+     Overall 8/90 = 8,9%; active 8/86 = 9,3%. Baca ulang baseline terkini
+     sebelum laporan akhir; jangan mempertahankan angka ini jika bukti berubah.
+  7. Catat QA yang benar-benar dijalankan, risiko tersisa dan NOT RUN. Perbaikan
+     teks tidak memerlukan reset DB atau tes runtime yang tidak terkait.
+
+Jika kelak dilanjutkan ke perubahan runtime:
+  Gunakan task/izin implementasi tersendiri, skill teknis terkait, lalu cakup
+  policy/scope, API, UI, schema, audit/history, kontrak dan acceptance relevan.
+  Uji penolakan Client ke Project/UAT/BAST, scope OPE lintas pemilik,
+  no-self-approval, pemisahan OPE/Project dan integrasi disabled tanpa fallback.
+  Tes otomatis yang mereset DB hanya pada instance terisolasi; engineering_test
+  trial utama tidak direset. Penerapan migration trial mengikuti otorisasi
+  spesifik dan backup; rencana TXT ini bukan izin penerapannya.
+
+10. SERAH TERIMA HASIL PERBAIKAN
+
+Simpan daftar berkas berubah, disposisi semua ID dan rekaman verifikasi lokal.
+Perbarui changelog, notes/progress, checklist bila relevan, dan manifest melalui
+helper proyek. Jangan menaikkan progres bisnis hanya karena teks diselaraskan.
+Jalankan checkpoint dengan ID sesi aktif, lalu finish. Lampirkan Share/ekspor
+asli bila tersedia; jika tidak, gunakan snapshot-unavailable dengan alasan
+jujur dan pertahankan closed_snapshot_pending. Ringkasan bukan transkrip penuh.
+
+Rencana selesai diterapkan hanya setelah koreksi dokumentasi yang valid sudah
+diverifikasi, semua penundaan memiliki PIC/alasan/batas dampak, baseline asli
+terjaga dan handoff selesai. Isu desain terbuka tidak boleh disamarkan sebagai
+fitur selesai, dan hasil dokumentasi tidak menjadi izin deployment produksi.
+
+AKHIR RENCANA

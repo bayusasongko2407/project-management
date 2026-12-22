@@ -1,0 +1,2 @@
+# ADR-004 — Dual BAST finalization
+Status: dual path confirmed; implementation and legal policy proposed. In-app electronic acceptance evidence with named signers, reauth, exact document hash and consent, or verified signed PDF upload. No claim certified TTE without PSrE integration and review. One method per immutable version, changes require new version. Signed archives private; project handover distinct from closing. See D06/D14/D17.

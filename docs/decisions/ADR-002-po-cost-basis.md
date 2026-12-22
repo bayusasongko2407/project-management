@@ -1,0 +1,4 @@
+# ADR-002 — PO-based Actual Cost
+
+Pembaruan kebijakan 14 Desember 2026: [ADR-030](ADR-030-final-financial-and-operational-policy.md) menggantikan baseline yang bertentangan: RAB rollup+cap; Manager menyetujui SPP/PO; Actual Cost berbasis PO tanpa role/posting Finance; Cost Control = Engineering Analyst; Non-PO diizinkan dengan guard. Teks lama di bawah merekam baseline/rancangan sebelumnya, bukan pengesahan alur baru. Implementasi fitur yang belum tersedia masih perlu diselesaikan; tidak perlu membuat role Finance.
+Status: user basis confirmed; posting details proposed. Actual is operational PO amount after posting, not payment or accounting recognition. Formal PO commitment overlaps actual; no double deduction. SPP estimates exposure only proposed. Ledger append-only delta from official revisions/cancellations. Consequence: receipt and asset allocation never add actual; direct expense policy D20 unresolved. See D04/D09/D10/D16.

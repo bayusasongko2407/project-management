@@ -1,0 +1,55 @@
+{
+  "release": "2026.12.15-handover1",
+  "date": "2026-12-15",
+  "session": "20261214T235247Z-741a988e",
+  "database_runner": "/www/server/php/83/bin/php scripts/test-mariadb.php; private MariaDB 10.11.10 socket, networking disabled",
+  "full_suite": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 203,
+    "passed": 203,
+    "assertions": 3210,
+    "duration_ms": 260087
+  },
+  "post_full_bast_regression": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 12,
+    "passed": 12,
+    "assertions": 263,
+    "duration_ms": 29379
+  },
+  "frontend": {
+    "build_seconds": 3.35,
+    "typescript": "PASS",
+    "lint_files": 106,
+    "ssr_checks": 28,
+    "real_browser": "NOT RUN"
+  },
+  "contract": {
+    "operations": 179,
+    "local_references": 1711,
+    "status": "PASS"
+  },
+  "php_lint_files": 39,
+  "pint": "PASS (39 relevant files)",
+  "shell_syntax": "PASS",
+  "workspace_helper_tests": 15,
+  "trial_read_only": {
+    "users": 6,
+    "projects": 1,
+    "requests": 1,
+    "migrations": 30,
+    "bast_ready": false,
+    "closeout_ready": false
+  },
+  "not_run": [
+    "Shared trial migration/seed/reset",
+    "Browser desktop/mobile/keyboard (no executable or active MCP)",
+    "PHP-FPM renderer/web smoke",
+    "Real ClamD acceptance (fake in automated tests)",
+    "Dependency audit and full verify.sh"
+  ],
+  "dependencies_and_specification": "Unchanged against session baseline; no source removals",
+  "conversation_snapshot": "Original Share/export unavailable; private checkpoint is a labelled summary, not a complete transcript"
+}

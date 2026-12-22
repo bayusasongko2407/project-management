@@ -1,0 +1,9 @@
+# ADR-015 Pengajuan serah terima dan draf BAST
+
+Rilis development menyediakan pengajuan serah terima oleh Project Leader yang ditugaskan, penyusunan draf oleh Engineering Administration, serta verifikasi teknis atau pengembalian draf oleh Leader. Draf tersedia bagi peran internal dengan izin BAST dan cakupan proyek yang sesuai. Petugas Fixed Asset membaca draf pada proyek terkait aset. Akses Client untuk BAST mengikuti tahap rilis ketika tahap tersebut tersedia.
+
+Pengajuan mengambil snapshot nomor permintaan, identitas dan scope proyek, kriteria serta ringkasan UAT lulus, dan informasi teknis aset. Server memeriksa bahwa UAT terbaru ditujukan kepada Client proyek saat ini, kriteria sesuai dengan scope yang terkonfirmasi, temuan kritis selesai, serta aset sudah terverifikasi atau dinyatakan tidak terkait dengan alasan. Saat EA menyusun draf atau Leader memverifikasi, server memeriksa kembali prasyarat dan kecocokan snapshot. Perubahan dasar membutuhkan pengajuan ulang dengan alasan dan versi terkini. Pengajuan lama tetap tersimpan.
+
+Nomor BAST ditetapkan pada draf pertama, unik setelah normalisasi kapitalisasi dan spasi, serta dipakai kembali pada pengajuan ulang. Setiap koreksi menghasilkan versi baru dengan alasan. Tanggal draf setidaknya tanggal UAT lulus. Nama dan jabatan yang dicatat merupakan usulan perwakilan. Lampiran privat dipindai dan terikat pada versi draf yang menerima unggahan. Versi sebelumnya mempertahankan lampiran dan hasil tinjauannya. EA dapat mengunggah lampiran ke draf aktif sebelum tinjauan. Penyusun versi aktif tidak dapat memverifikasinya sendiri.
+
+Verifikasi Leader mengunci draf secara teknis. Pengajuan ulang masih dapat mencatat alasan perubahan dan menghasilkan draf baru. Persetujuan rilis, PDF final, penetapan penandatangan, dua jalur tanda tangan, pengarsipan, serta perubahan status proyek mengikuti tahap berikutnya dan keputusan D15 serta D17.

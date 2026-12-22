@@ -1,0 +1,111 @@
+method,path,permission,summary,status
+POST,/api/v1/auth/token,public:credentials+mfa,Mobile login token,planned
+DELETE,/api/v1/auth/token,authenticated:self,Revoke current token,planned
+GET,/api/v1/me,authenticated:self,Profile and allowed capabilities,planned
+GET,/api/v1/me/devices,authenticated:self,List own token metadata,planned
+DELETE,/api/v1/me/devices/{id},authenticated:self,Revoke own device,planned
+GET,/api/v1/users,users.manage,User list,planned
+POST,/api/v1/users,users.manage,Create/invite user,planned
+PATCH,/api/v1/users/{id},users.manage,Update account/activation,planned
+GET,/api/v1/roles,roles.manage,Role list,planned
+PATCH,/api/v1/roles/{id},roles.manage,Update role grants,planned
+GET,/api/v1/settings,settings.manage,Configuration,planned
+PATCH,/api/v1/settings,settings.manage,Update settings,planned
+GET,/api/v1/api-tokens,api_tokens.admin,Token metadata,planned
+DELETE,/api/v1/api-tokens/{id},api_tokens.admin,Revoke token,planned
+GET,/api/v1/audit/system,audit.system.view,System audit,planned
+GET,/api/v1/audit/business,audit.business.view,Scoped business audit,planned
+GET,/api/v1/client-requests,requests.view,List accessible requests,planned
+POST,/api/v1/client-requests,requests.create,Create request,planned
+GET,/api/v1/client-requests/{id},requests.view,Request detail,planned
+PATCH,/api/v1/client-requests/{id},requests.create,Edit own draft,planned
+POST,/api/v1/client-requests/{id}/submit,requests.submit,Submit,planned
+POST,/api/v1/client-requests/{id}/verify,requests.verify,Verify/return,planned
+POST,/api/v1/client-requests/{id}/decide,requests.decide,Approve/hold/reject/return,planned
+GET,/api/v1/projects,projects.view,Scoped project list,planned
+POST,/api/v1/projects,projects.register,Register approved request,planned
+GET,/api/v1/projects/{id},projects.view,Project detail scoped,planned
+POST,/api/v1/projects/{id}/assign-leader,projects.assign,Assign leader,planned
+PATCH,/api/v1/projects/{id}/plan,projects.plan,Update plan/scope draft,planned
+POST,/api/v1/projects/{id}/scope-confirm,projects.scope_confirm,Confirm scope,planned
+POST,/api/v1/projects/{id}/publish-progress,projects.progress.publish,Publish client-safe progress,planned
+POST,/api/v1/projects/{id}/submit-closing,projects.close.submit,Submit closing,planned
+POST,/api/v1/projects/{id}/close,projects.close.approve,Approve closing,planned
+GET,/api/v1/projects/{id}/wbs,projects.view,WBS read scoped,planned
+POST,/api/v1/projects/{id}/wbs,wbs.manage,Create WBS,planned
+PATCH,/api/v1/wbs/{id},wbs.manage,Edit WBS,planned
+GET,/api/v1/tasks,projects.view,Scoped tasks,planned
+POST,/api/v1/tasks,tasks.manage,Create task,planned
+PATCH,/api/v1/tasks/{id},tasks.manage,Edit task assignment,planned
+POST,/api/v1/tasks/{id}/progress,tasks.update_own,Record progress,planned
+POST,/api/v1/tasks/{id}/verify,tasks.verify,Verify task,planned
+GET,/api/v1/projects/{id}/milestones,projects.view,Scoped milestones,planned
+POST,/api/v1/projects/{id}/milestones,projects.plan,Create milestone,planned
+PATCH,/api/v1/milestones/{id},projects.plan,Update milestone,planned
+GET,/api/v1/annual-budgets,budget.view,Annual summary scoped,planned
+POST,/api/v1/annual-budgets,annual_budget.manage,Create annual budget proposal,planned
+POST,/api/v1/annual-budgets/{id}/review,annual_budget.review,Annual budget review,planned
+POST,/api/v1/annual-budgets/{id}/approve,budget.approve,Approve annual budget with authority,planned
+GET,/api/v1/projects/{id}/budgets,budget.view,Budget list/version,planned
+POST,/api/v1/projects/{id}/budgets,budget.draft,Draft RAB,planned
+PATCH,/api/v1/budgets/{id},budget.draft,Edit draft RAB,planned
+POST,/api/v1/budgets/{id}/submit,budget.submit,Submit RAB,planned
+POST,/api/v1/budgets/{id}/review,budget.review,Review RAB,planned
+POST,/api/v1/budgets/{id}/approve,budget.approve,Approve RAB,planned
+POST,/api/v1/budgets/{id}/revisions,budget.draft,Create budget revision,planned
+GET,/api/v1/spp,spp.view,List SPP,planned
+POST,/api/v1/spp,spp.record,Register SPP,planned
+GET,/api/v1/spp/{id},spp.view,SPP detail,planned
+PATCH,/api/v1/spp/{id},spp.record,Edit SPP draft,planned
+POST,/api/v1/spp/{id}/submit-to-procurement,spp.submit_external,Record external handoff,planned
+POST,/api/v1/spp/{id}/revise,spp.revise,Record SPP revision,planned
+POST,/api/v1/spp/{id}/cancel,spp.revise,Record SPP cancellation,planned
+GET,/api/v1/procurement/follow-up-queue,procurement.follow_up,Outstanding SPP queue,planned
+GET,/api/v1/spp/{id}/follow-ups,spp.view,Follow-up history,planned
+POST,/api/v1/spp/{id}/follow-ups,procurement.follow_up,Record follow-up,planned
+GET,/api/v1/purchase-orders,po.view,Scoped PO list,planned
+POST,/api/v1/purchase-orders,po.record,Record official PO draft,planned
+GET,/api/v1/purchase-orders/{id},po.view,Scoped PO detail,planned
+POST,/api/v1/purchase-orders/{id}/post,po.record,Post official PO and ledger,planned
+POST,/api/v1/purchase-orders/{id}/revise,po.revise,Official revision and delta,planned
+POST,/api/v1/purchase-orders/{id}/cancel,po.revise,Official cancellation and delta,planned
+POST,/api/v1/purchase-orders/{id}/delivery,delivery.track,Update ETA,planned
+GET,/api/v1/material-receipts,projects.view,Scoped receipt list (technical only),planned
+POST,/api/v1/material-receipts,receipts.record,Record material receipt,planned
+POST,/api/v1/material-receipts/{id}/verify,receipts.verify,Verify receipt,planned
+GET,/api/v1/projects/{id}/cost-summary,cost.view,PO-based cost summary,planned
+GET,/api/v1/commitments,cost.view,Formal PO commitments (overlap),planned
+GET,/api/v1/expenses,cost.view,Non-PO references only; D20,planned
+POST,/api/v1/cost-exceptions/{id}/acknowledge,cost.exception_ack,Acknowledge overbudget fact,planned
+GET,/api/v1/assets,assets.view,Scoped project assets,planned
+POST,/api/v1/assets,assets.manage,Register project asset,planned
+PATCH,/api/v1/assets/{id},assets.manage,Update draft asset,planned
+POST,/api/v1/assets/{id}/verify,assets.verify,Verify asset,planned
+POST,/api/v1/assets/{id}/cost-allocations,assets.manage,Allocate eligible cost,planned
+GET,/api/v1/testing-records,projects.view,Scoped testing data,planned
+POST,/api/v1/testing-records,testing.record,Record testing,planned
+POST,/api/v1/testing-records/{id}/verify,testing.verify,Verify technical tests,planned
+POST,/api/v1/testing-records/{id}/uat,uat.accept,Client UAT decision,planned
+POST,/api/v1/punch-lists,punch_list.manage,Create defect,planned
+POST,/api/v1/punch-lists/{id}/resolve,punch_list.resolve,Submit fix,planned
+POST,/api/v1/punch-lists/{id}/verify,punch_list.manage,Verify fix,planned
+GET,/api/v1/bast,bast.view,List scoped BAST,planned
+POST,/api/v1/projects/{id}/handover,bast.submit,Submit handover request,planned
+POST,/api/v1/bast,bast.prepare,Prepare draft,planned
+PATCH,/api/v1/bast/{id},bast.prepare,Edit draft,planned
+POST,/api/v1/bast/{id}/verify,bast.verify,Verify version,planned
+POST,/api/v1/bast/{id}/release,bast.release,Approve release,planned
+POST,/api/v1/bast/{id}/accept,bast.accept,Client acceptance or return,planned
+POST,/api/v1/bast/{id}/sign,bast.sign,In-app designated signature,planned
+POST,/api/v1/bast/{id}/upload-signed,bast.upload,Upload signed PDF,planned
+POST,/api/v1/bast/{id}/archive,bast.archive,Verify/archive signed BAST,planned
+GET,/api/v1/bast/{id}/document,bast.view,Authorized version download,planned
+GET,/api/v1/dashboard,authenticated:scoped,Role dashboard,planned
+GET,/api/v1/approvals,authenticated:assigned,Own pending approvals,planned
+GET,/api/v1/reports,reports.view,Scoped report catalogue,planned
+POST,/api/v1/reports/exports,reports.view,Create private export,planned
+GET,/api/v1/reports/exports/{id},reports.view,Own export status/download,planned
+GET,/api/v1/notifications,notifications.own,Own notifications,planned
+POST,/api/v1/notifications/{id}/read,notifications.own,Mark own notification read,planned
+POST,/api/v1/files,authenticated:purpose-policy,Upload private file,planned
+GET,/api/v1/files/{id},authenticated:purpose-policy,Download authorized file,planned

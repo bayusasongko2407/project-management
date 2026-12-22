@@ -1,0 +1,42 @@
+{
+  "release": "2026.12.14-doa1",
+  "date": "2026-12-14",
+  "database_engine": "MariaDB 10.11.10",
+  "database_isolation": "disposable native socket-only instance; original application guard",
+  "phpunit": {
+    "status": "passed",
+    "tests": 162,
+    "assertions": 2455,
+    "duration_ms": 149969
+  },
+  "frontend": {
+    "build_seconds": 2.92,
+    "typescript": "passed",
+    "formatted_linted_files": 98,
+    "url_react_ssr_checks": 16
+  },
+  "api_contract": {
+    "operations": 143,
+    "local_refs": 1351,
+    "status": "passed"
+  },
+  "session_helper_tests": 15,
+  "trial_read_only_counts": {
+    "users": 6,
+    "projects": 1,
+    "requests": 1,
+    "migrations": 30
+  },
+  "shared_migrations_run": false,
+  "browser_run": false,
+  "php_fpm_run": false,
+  "roadmap": {
+    "completed": 23,
+    "total": 44
+  },
+  "limitations": [
+    "DoA RAB only; no new role or permission",
+    "No production activation or shared schema update",
+    "Original conversation snapshot requires manual Share/export"
+  ]
+}

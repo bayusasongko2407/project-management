@@ -1,0 +1,2 @@
+# Machine-readable design inputs
+`permissions.json`: proposed grants for exactly eight roles, not authorization implementation. Must be reviewed and converted to actual Laravel seeder/policies after bootstrap. Scope restrictions in docs/ROLE_PERMISSION_MATRIX.md apply. `acceptance.json`: planned acceptance cases; no runtime results. These files can assist any coding agent without MCP. Do not treat as generated runtime config.

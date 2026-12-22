@@ -1,0 +1,59 @@
+{
+  "release": "2026.12.14-asset2",
+  "date": "2026-12-14",
+  "database": {
+    "engine": "MariaDB 10.11.10",
+    "isolation": "disposable native socket-only instance",
+    "original_bootstrap_guard": true
+  },
+  "phpunit": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 186,
+    "passed": 186,
+    "assertions": 2913,
+    "duration_ms": 203158
+  },
+  "frontend": {
+    "build_seconds": 3.63,
+    "typescript": "passed",
+    "formatted_linted_files": 101,
+    "warnings": 0,
+    "url_react_ssr_checks": 22
+  },
+  "contract": {
+    "operations": 156,
+    "local_references": 1478,
+    "status": "passed"
+  },
+  "static": {
+    "php_lint": 15,
+    "pint": 13
+  },
+  "session_helper": {
+    "tests": 15,
+    "duration_seconds": 3.298,
+    "status": "passed"
+  },
+  "trial_read_only_counts": {
+    "users": 6,
+    "projects": 1,
+    "requests": 1,
+    "migrations": 30,
+    "asset_cost_schema_available": false
+  },
+  "shared_migrations_run": false,
+  "browser_run": false,
+  "php_fpm_run": false,
+  "roadmap": {
+    "completed": 27,
+    "total": 44
+  },
+  "limits": [
+    "Technical value attribution; no extra actual/Finance/accounting capitalization",
+    "Legacy technical asset and draft handover workflow unchanged",
+    "Schema and permission seeding on manual trial not applied",
+    "Full dependency audit/verify.sh not rerun",
+    "Original conversation snapshot requires manual Share/export"
+  ]
+}

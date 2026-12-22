@@ -1,0 +1,205 @@
+LAPORAN REVIEW DOKUMENTASI MARKDOWN — ENGIBOARD PROJECT-MANAGEMENT
+Tanggal: 2026-12-16
+Reviewer: Claude Code (read-only audit)
+Scope: 217 file Markdown di /www/wwwroot/project-management (root, .github/, docs/, spec/, specification/)
+Hanya pembuatan file laporan ini diizinkan; tidak ada perubahan source, database, konfigurasi, migrasi, atau tes yang memutasi data.
+
+=================================================================
+1. RINGKASAN EKSEKUTIF
+=================================================================
+Review menyeluruh terhadap 217 file Markdown telah dilakukan. Kesesuaian dievaluasi terhadap keputusan aktif terbaru (docs/DECISIONS.md D31–D41, ADR-030, ADR-038–ADR-041) serta roadmap v2 (90 task, 8 Completed, overall 8/90 = 8.9%, active 8/86 = 9.3%). Ditemukan ketidaksesuaian kritis pada skema database logis, matriks permission kandidat, katalog API rencana, dan workflow PO/Actual Cost. Banyak dokumen baseline (specification/) dengan benar melabeli diri sebagai historis/usulan, namun beberapa entrypoint aktif (README.md, ROADMAP_BASELINE.md, DEVELOPMENT_PROGRESS.md, ROLE_PERMISSION_MATRIX.md, DATABASE_SCHEMA.md, docs/api/endpoints.csv) masih memuat narasi atau struktur yang mengikuti kebijakan lama (Client Request → Project conversion, EA registration, PO manual, Client BAST access) tanpa penanda historis yang jelas. Tautan inline relatif: 1.206 diperiksa, 0 tujuan hilang (batasan: hanya inline, tanpa anchor/reference/eksternal/absolut). Tiga audit agen read-only selesai; hasil diverifikasi silang di bawah.
+
+=================================================================
+2. TEMUAN BERDASARKAN PRIORITAS
+=================================================================
+
+--- CRITICAL ---
+
+[C1] DATABASE_SCHEMA.md:10-14,57-58 — Skema logis target masih memodelkan coupling Client Request → Project yang sudah disetujui dihapus (D31, D40, ADR-041).
+  Kutipan: "projects | request_id ..." (baris 11) dan "Request 1→1 project v1" (baris 58).
+  Penjelasan: D31/D40/ADR-041 menetapkan OPE dan Project sebagai record/workflow independen tanpa referensi wajib, konversi, atau data bisnis bersama. Kolom request_id pada projects dan kardinalitas 1→1 langsung bertentangan dengan keputusan terbaru.
+  Prioritas: Critical
+  Koreksi: Hapus request_id dari tabel projects; ganti kardinalitas dengan agregat OPE dan Project terpisah, masing-masing dengan lifecycle/approval/nomor/BAST/history sendiri. Nyatakan eksplisit tidak ada FK/link tanpa keputusan terbaru.
+  Penanda historis: Tidak ada label "legacy" atau "superseded" di dekat baris tersebut; file ditulis sebagai skema logis target.
+
+[C2] ROLE_PERMISSION_MATRIX.md:25-26 — Permission kandidat projects.register hanya diberikan ke EA (engineering_administrator).
+  Kutipan: "| projects.register | — | — | — | — | ✓ | — | — | — |"
+  Penjelasan: D34/ADR-041 mengizinkan pembuatan Project Draft oleh Manager, Project Leader, atau user berizin eksplisit; approval dan registrasi project adalah hal terpisah. Matriks saat ini mengecualikan Manager/Leader dari create draft dan mempertahankan jalur EA registration lama.
+  Prioritas: Critical
+  Koreksi: Pisahkan permission create-draft (Manager, Leader, authorized user) dari approval/registration; hapus keeksklusifan EA pada registration.
+  Penanda historis: Header matriks (baris 3) merujuk D31/D33/D40 namun isi baris 26 belum mengikuti.
+
+[C3] docs/api/endpoints.csv:18-27 — Katalog API rencana mempertahankan flow konversi Client Request → Project tanpa qualifier deprecation/supersession.
+  Kutipan: "POST /api/v1/projects,projects.register,Register approved request,planned" (baris 26) didahului seluruh workflow /client-requests (baris 18-24).
+  Penjelasan: README di docs/api/README.md:2 menyebut "planned inventory, not a complete/current contract" tapi CSV tidak ada kolom status deprecation/legacy. D31 dan ADR-041 menghapus konversi; endpoint ini tidak lagi target.
+  Prioritas: Critical
+  Koreksi: Tambahkan kolom lifecycle (target/legacy/deprecated/superseded) dan label baris 18-27 sebagai legacy/superseded/non-target; sediakan endpoint OPE terpisah dan endpoint Project draft/approval independen.
+  Penanda historis: README API sudah label planned, tapi CSV tidak membedakan.
+
+[C4] BUSINESS_WORKFLOW.md:37 — Teks workflow target membuat PO-based actual contingent pada enablement integrasi PO.
+  Kutipan: "Actual Cost berbasis approved PO hanya berlaku setelah kebijakan dan integrasi source diaktifkan/dipersiapkan."
+  Penjelasan: D09/D39 dan ADR-041 membedakan kebijakan biaya berbasis PO dari integrasi PO/Receipt (Deferred/Disabled by default, tidak menjadi dependency core Engineering). Kata ini menyesatkan bahwa kebijakan finansial itu sendiri tertunda di belakang sinkronisasi.
+  Prioritas: Critical
+  Koreksi: Ucapkan: actual tetap berbasis PO di mana sumber/ledger PO berwenang tersedia, tetapi jangan aktifkan entry manual PO atau infer transaksi hilang saat integrasi disabled; pisahkan kebijakan/model applicability dari aktivasi integrasi operasional dan gerbang roadmap.
+  Penanda historis: File ini adalah workflow target aktif (bukan arsip), sehingga frasa ini berperilaku sebagai kebijakan saat ini.
+
+--- HIGH ---
+
+[H1] spec/permissions.json:48-56,198-231 — Grant mesin Client projects.view, projects.scope_confirm, bast.view (duplikat), bast.accept, bast.sign, bast.upload, uat.accept.
+  Kutipan: "projects.view": [..., "client"] (55); "projects.scope_confirm": ["client"] (67); "bast.view": [..., "client", "client"] (203-204); "bast.accept": ["client"] (219); "bast.sign": [..., "client"] (224); "bast.upload": [..., "client"] (229); "uat.accept": ["client"] (190).
+  Penjelasan: D02/D31/D40 membatasi Client hanya pada OPE miliknya; Client tidak mendapat Project, Project Budget, SPP/PO, UAT, atau Project BAST. BAST OPE hanya view/upload oleh Engineering berwenang; tanda tangan/penerimaan/persetujuan/akses Client dikesampingkan. spec/README.md:1-2 label "proposed, not authorization implementation" tapi tidak ada peringatan D31/D40.
+  Prioritas: High
+  Koreksi: Rekonsiliasi grant masa depan ke D02/D31/D40; hapus Client dari project/BAST/uat grants; hapus duplikat "client" di bast.view.
+  Penanda historis: spec/README.md menyatakan proposed; namun tanpa label D31/D40 ini bisa disalahartikan sebagai target.
+
+[H2] specification/docs/modules/client-request-project.md:5 — Modul legacy mensyaratkan registrasi Project dari approved Client request, simpan request ref/client, publish Project progress.
+  Kutipan: "EA register project from approved request without re-entry. ... Project master code, name, request ref, client, ..."
+  Penjelasan: D31 membuat OPE dan Project independen, tanpa mandatory link/konversi/shared business data. Modul ini adalah baseline spesifikasi lama; D02 batasi Client ke OPE sendiri. Risiko: implementer mengikuti baseline ini sebagai kebijakan aktif.
+  Prioritas: High
+  Koreksi: Tambahkan banner "LEGACY/SUPERSEDED BY D31/D40 — OPE and Project are independent" di awal file; jangan hapus baseline, hanya label.
+  Penanda historis: File berada di specification/ yang merupakan paket baseline; namun tidak ada label superseded eksplisit.
+
+[H3] specification/docs/BUSINESS_WORKFLOW.md:6-10,31 — Baseline workflow mengarahkan via EA dan memberikan Client akses project/UAT/BAST participation.
+  Kutipan: Tahap 2-4 EA → Manager → EA+Manager registrasi project; peran Client: "UAT → acceptance/revision → sign/receive BAST".
+  Penjelasan: D31/D02 mengubah batas ini sepenuhnya. Baseline tidak dicoret tapi juga tidak diberi label historical di dalam file.
+  Prioritas: High
+  Koreksi: Overlay banner "SUPERSEDED BY D31/D40/D02 — see active docs/BUSINESS_WORKFLOW.md".
+  Penanda historis: Baseline specification package.
+
+[H4] specification/.agents/skills/engineering-procurement/SKILL.md:9, engineering-approval/SKILL.md:9, specification/docs/modules/spp.md:5 — Skill lama eksplisit "no SPP approval" dan "no official PO approval", D15 pending.
+  Kutipan: "SPP tanpa approval", "no official PO approval and D15 pending".
+  Penjelasan: D12 dan D15 sudah CONFIRMED (DECISIONS.md:17,20); D38 sekarang meminta pencatatan SPP eksternal, snapshot di mulai, review revisi oleh Admin SPP (DECISIONS.md:47). Skill lama bisa menyebabkan regresi ke kebijakan "no approval".
+  Prioritas: High
+  Koreksi: Label skill/modul sebagai "LEGACY — superseded by D12/D15/D38".
+  Penanda historis: Di specification/.agents/skills/ dan specification/docs/modules/.
+
+[H5] specification/docs/modules/procurement-po.md:3-5 — Instruksi Analyst manual record PO/receipt dan post ledger.
+  Kutipan: "Analyst to manually record PO/receipts and post ledger."
+  Penjelasan: D39 (DECISIONS.md:48) menjadikan integrasi Deferred/Disabled by default, no manual fallback/sync saat disabled, core Engineering independen. Implementasi PO manual terdokumentasi di decisions:76-78 adalah bukti historis, bukan izin mengaktifkan target integration.
+  Prioritas: High
+  Koreksi: Label "LEGACY — D39 defers/disables PO/Receipt integration; no manual fallback".
+  Penanda historis: Specification module lama.
+
+[H6] specification/docs/modules/budget.md:5, engineering-wbs-rab/SKILL.md:9, specification/docs/modules/wbs-tasks.md:5 — Model Budget/RAB/WBS baseline menyamakan project RAB priced per WBS dengan budget, stating no direct expense; global weighted-leaf formula.
+  Penjelasan: D32/D36/D38 (DECISIONS.md:41,45,47) memisahkan alokasi resmi dari estimasi material; satu RAB per Project/Tahun; harga opsional (kosong ≠ nol); item multi-SPP parsial; bobot WBS: akar 100%, child lokal 100% per parent, effective weight perkalian jalur; manual weight wajib, otomatis hanya saran; draft incomplete allowed.
+  Prioritas: High
+  Koreksi: Overlay peringatan "SUPERSEDED BY D32/D36/D38 — see active docs/ROADMAP_BASELINE.md lines 117-136".
+  Penanda historis: Baseline specification.
+
+[H7] specification/AGENTS.md:1-6,24 — Memanggil diri "canonical" dan menunjuk ke relative docs/DECISIONS.md; specification/docs/DECISIONS.md:7-8,14-26,29 melabel "no SPP approval confirmed" dan D15-D20 open/proposed.
+  Penjelasan: docs/DECISIONS.md aktif (baris 52-58,68) mensupersede, menjaga snapshot lama dan menjelaskan ratifikasi vs implementasi. Jangan membuka pertanyaan terkonfirmasi atau memakai status baseline sebagai current.
+  Prioritas: High
+  Koreksi: Tambahkan banner "SUPERSEDED — active decisions at /docs/DECISIONS.md (D31–D41)" di specification/AGENTS.md dan specification/docs/DECISIONS.md.
+  Penanda historis: Specification package asli.
+
+[H8] specification/SKILL.md:1-3 — Menyebut domain docs sebagai "detailed rule sources" dan hidden skills memberi imperatif langsung, membuat precedence mudah terlewat.
+  Penjelasan: Root AGENTS.md:13 dan SKILL.md:20-22 memberi precedence umum tapi hanya enumerasi keuangan lama/contoh; rekomendasi: point eksplisit ke D31–D41 dan batas OPE/Project, integration, access, roadmap.
+  Prioritas: High
+  Koreksi: Perbarui specification/SKILL.md header merujuk keputusan aktif.
+
+--- MEDIUM ---
+
+[M1] README.specification.md:2-11 — Deskripsi bootstrap/documentation-only history di root, relative links resolve ke active root docs; specification/README.md:2-11 benar mendeskripsikan paket lama di konteksnya.
+  Penjelasan: Navigasi discovery ambigu; user/agent bisa masuk ke baseline specification via root README.specification.md lalu mengikuti link ke docs/ aktif tanpa sadar konteks berganti.
+  Prioritas: Medium
+  Koreksi: Label README.specification.md sebagai "HISTORICAL SPECIFICATION PACKAGE v1.0 — see active AGENTS.md/DECISIONS.md at root"; link ke active entrypoint.
+  Penanda historis: File ini memang salinan historis; risiko kebingungan navigasi.
+
+[M2] .github/copilot-instructions.md:1 — Arahkan agent ke .agents/skills/, sedangkan root SKILL.md:18-22 menempatkan domain skills di specification/.agents/skills/.
+  Penjelasan: Risiko navigasi/discovery, bukan bukti client tertentu gagal. Root GEMINI.md dan specification GEMINI.md mewarisi AGENTS masing-masing, sehingga perbedaan ini signifikan.
+  Prioritas: Medium
+  Koreksi: Sinkronkan .github/copilot-instructions.md ke specification/.agents/skills/ atau hapus jika tidak dipakai.
+
+[M3] ROADMAP_BASELINE.md:56-60,75-83,89-97,117-124,130-136,169-177 — Baseline roadmap v2 konsisten aritmatika (8+8+2+18+50+0+4+0=90) dan definisi status, namun beberapa task description masih merujuk terminologi lama (mis. "Client Request" di task OPE area, "PO manual" di task deferred).
+  Penjelasan: Baseline adalah dokumen target aktif; terminologi lama di deskripsi task bisa menyesatkan implementer.
+  Prioritas: Medium
+  Koreksi: Review deskripsi task untuk konsistensi istilah (OPE bukan Client Request, no manual PO fallback).
+  Penanda historis: Baseline aktif, tapi deskripsi task warisan dari drafting sebelum D31–D41 final.
+
+[M4] DEVELOPMENT_PROGRESS.md:21-619 — Kronologi implementasi berisi nilai lama 18/44, 19/44, 20/44, 21/44, 22/44, 30/44; baris 3-18 menjadikan roadmap v2 authoritative tapi label lokal pada entri lama tidak selalu jelas.
+  Kutipan: Baris 604-608 label "WIP checkpoint history"; baris 611-617 entri Packing ICA masih "roadmap 30/44".
+  Penjelasan: Bukan otomatik kontradiksi karena header governance menandai dated entries sebagai historical, tapi kejelasan label lokal perlu review.
+  Prioritas: Medium
+  Koreksi: Pastikan setiap blok dated memiliki header "HISTORICAL — [tanggal] — roadmap v1 (44 tasks)" atau serupa.
+
+[M5] SOURCE_SCOPE.md:9-17 — Ringkasan legacy source capabilities (Client Project access, manual PO/Receipt) dengan target caveats eksplisit — baik untuk membedakan, tapi perlu pastikan tidak ada ambiguitas "source implements X" tanpa "target changes X".
+  Prioritas: Medium
+  Koreksi: Tambahkan kolom/baris per-item: "Source: X — Target: Y (D##)".
+
+[M6] CHANGELOG.md:257, ASSET_COST_IMPLEMENTATION.md:60, CODEX_MCP_SETUP.md:77, HANDOVER_IMPLEMENTATION.md:33 — Masih menuliskan "30/44" atau "27/44" sebagai progres tanpa label historis di konteks tersebut.
+  Prioritas: Medium
+  Koreksi: Label "HISTORICAL (roadmap v1, 44 tasks) — current roadmap v2 is 8/90".
+  Penanda historis: File-file ini adalah catatan implementasi/handover dated; tidak dihapus, hanya label.
+
+[M7] VALIDATION.md:3-14,17-26 — Laporkan 30/44 dan 27/44 sebagai hasil release dated, dengan NOT RUN limitations; bootstrap acceptance files explicit dated/limited.
+  Prioritas: Medium
+  Koreksi: Banner "HISTORICAL VALIDATION SNAPSHOTS — not current acceptance for D41 scope".
+
+[M8] README.md:84-98 — Mendeskripsikan dated historical source releases dan trial readiness, bukan active integration/production authorization.
+  Prioritas: Medium
+  Koreksi: Pisahkan section "Historical Source Releases" dari "Current Target (D31–D41, roadmap v2)".
+
+--- LOW ---
+
+[L1] ADR directory: docs/decisions/ exists, but earlier assumption docs/adr/ was wrong. No file impact, just noting for future navigation.
+[L2] Several docs/roadmaps/ dated files (e.g., ROADMAP_CHECKLIST_2026-12-15.md) correctly archived; no action needed.
+[L3] docs/SESSION_HANDOFF.md:3-10 shows prior session closed_snapshot_pending; correct per workspace protocol.
+[L4] WORKSPACE_COLLABORATION.md correctly describes single-writer protocol; no drift found.
+[L5] SKILL.md (root) correctly routes to technical/domain skills and reiterates decision precedence.
+
+=================================================================
+3. TAUTAN ATAU REFERENSI MARKDOWN YANG RUSAK
+=================================================================
+Pemeriksaan 1.206 tautan inline relatif (di luar fenced code) menemukan **0 tujuan hilang**.
+Batasan pemeriksaan (tidak dicakup):
+- Anchor/fragment (#section) — tidak divalidasi
+- Reference-style links [label]: dest — tidak divalidasi (0 ditemukan missing)
+- URL eksternal (http/https) — tidak divalidasi
+- Path absolut (/docs/...) — tidak divalidasi
+- Penanganan nested parentheses terbatas
+- Fenced code blocks diabaikan
+Jika cakupan lebih luas diperlukan, jalankan pemeriksa terpisah dengan opsi yang sesuai.
+
+=================================================================
+4. KEPUTUSAN ATAU ISTILAH YANG AMBIGU DAN PERLU KONFIRMASI
+=================================================================
+[A1] DECISIONS.md:29 (D29) — Arti `NB`, `ENG`, serta pola `B1ENG` "tetap perlu dikonfirmasi kepada pihak Finance"; klarifikasi tidak menciptakan role/posting Finance. Status: terbuka, tapi tidak memblokir Engineering core.
+[A2] DECISIONS.md:49 (D40) — Angka attachment 10/20/50/100MB per kategori, total 250MB/20 files adalah "rekomendasi awal, bukan kebijakan perusahaan yang disahkan". Belum jadi hard limit.
+[A3] DECISIONS.md:47 (D38) — "Admin SPP memeriksa proses eksternal/Purchasing dan mengonfirmasi penyelesaian dampak sebelum versi baru menjadi aktif" — detail operasional (SLA, antrean, notifikasi) belum desain.
+[A4] DECISIONS.md:48 (D39) — "Setelah security/readiness gate, Admin dapat mengaktifkan" — kriteria gate belum terdokumentasakan (ADR terpisah diperlukan?).
+[A5] DECISIONS.md:44 (D35) — "Perubahan konfigurasi hanya memengaruhi penerbitan berikut dan berhistori" — mekanisme history konfigurasi numbering belum detail.
+[A6] ROADMAP_BASELINE.md task descriptions — Beberapa task masih pakai "Client Request" (harus OPE) dan "PO manual" (harus no manual fallback); perlu sinkronisasi istilah.
+[A7] specification/.agents/skills/ — Apakah skill lama (engineering-procurement, engineering-approval, engineering-wbs-rab, dll) akan diarchive atau diupdate? Saat ini koeksis dengan root skills tanpa label superseded jelas.
+
+=================================================================
+5. HAL YANG SUDAH KONSISTEN
+=================================================================
+- DECISIONS.md D31–D41 (baris 35-50) konsisten internal dan menjadi acuan aktif.
+- ROADMAP_BASELINE.md aritmatika: 90 total, 8 Completed, overall 8/90=8.9%, active 8/86=9.3%, status totals sum to 90, 4 Deferred dikecualikan dari active denominator.
+- ROADMAP_CHECKLIST.md:3-5,20-24 wrapper aktif merujuk v2 dan mengarsipkan 27/44.
+- DEVELOPMENT_PROGRESS.md:3-18 governance note menjadikan roadmap v2 authoritative.
+- BUSINESS_WORKFLOW.md (root, baris 3-55) sudah mencerminkan OPE/Project independen, Client OPE-only, BAST OPE view/upload Engineering, signing/approval/Client access dikesampingkan, PO/Receipt Deferred/Disabled no manual fallback, Budget/RAB/SPP separation.
+- DATABASE_SCHEMA.md selain request_id/kardinalitas (C1) sudah termasuk target OPE-specific (ope_headers, ope_items, ope_bast, dll).
+- ROLE_PERMISSION_MATRIX.md header (baris 3) merujuk D31/D33/D40 dan kebanyakan baris (ope.*, requests.* sebagai legacy) sudah sesuai.
+- SOURCE_SCOPE.md:3-7 jelas D31–D41 target, legacy vs target dibedakan.
+- spec/README.md dan spec/permissions.json, spec/acceptance.json header "proposed/not runtime" jujur.
+- WORKSPACE_COLLABORATION.md protokol single-writer akurat.
+- SESSION_HANDOFF.md status closed_snapshot_pending akurat.
+- 0 missing inline relative link destinations dalam 1.206 cek.
+- ADR-030, ADR-031, ADR-033, ADR-034, ADR-035, ADR-036, ADR-038, ADR-039, ADR-040, ADR-041 terdaftar di docs/decisions/ dan konsisten dengan DECISIONS.md.
+
+=================================================================
+6. BATAS PEMERIKSAAN DAN FILE YANG TIDAK DAPAT DITINJAU
+=================================================================
+- Hanya file .md di root, .github/, docs/, spec/, specification/ yang dihitung (217 file). Direktori runtime/vendor/archive/symlink (vendor, node_modules, .git, .archive, storage, public, dev) dikecualikan.
+- Pemeriksaan tautan: hanya inline Markdown `](path)` di luar fenced code; tidak anchor, reference-style, eksternal, absolut, atau nested parens kompleks.
+- File binary/non-UTF8 tidak dibaca.
+- File di .archive/ (snapshot privat pre-merger) tidak ditinjau — bukan source aktif.
+- Database, migrasi, source code (app/, routes/, resources/, tests/, config/), lockfile, .env, private storage, kredensial — tidak dibaca/diubah (read-only audit).
+- Tidak dijalankan tes aplikasi, browser, migrasi, seed, reset, atau operasi memutasi data.
+- Tiga audit agen read-only (a89145071bb06225b, a00664803e58b752f, a430b41d5c41fe912) telah selesai; temuan mereka diverifikasi silang di atas. Tidak ada agen duplikat diluncurkan.
+- Laporan ini **tidak memperbaiki** temuan di source; hanya membuat file teks ini.
+- Tanggal acuan: 2026-12-16 (diberikan user).
+- File ini: /www/wwwroot/project-management/docs/markdown-review-claude.txt (satu-satunya file yang dibuat).
+
+--- END OF REPORT ---

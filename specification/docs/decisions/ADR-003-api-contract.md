@@ -1,0 +1,2 @@
+# ADR-003 — API shared web and mobile
+Status: proposed. Laravel REST versioned v1 for business operations, Inertia page shell, Sanctum session and device token, API Resources, OpenAPI export and contract diff. Alternative separate web actions with shared services; rejected as default because web should exercise same API daily. Consequence: additional API contract validation, old client compatibility, no automatic client app updates. Pure UI change may not change contract.

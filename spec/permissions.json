@@ -1,0 +1,358 @@
+{
+  "status": "implemented-source-review-required",
+  "roles": [
+    "administrator",
+    "engineering_manager",
+    "project_leader",
+    "project_member",
+    "engineering_administration",
+    "engineering_fixed_asset",
+    "engineering_analyst",
+    "client"
+  ],
+  "grants": {
+    "users.manage": [
+      "administrator"
+    ],
+    "roles.manage": [
+      "administrator"
+    ],
+    "settings.manage": [
+      "administrator"
+    ],
+    "api_tokens.admin": [
+      "administrator"
+    ],
+    "audit.system.view": [
+      "administrator"
+    ],
+    "requests.create": [],
+    "requests.view": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_administration",
+      "engineering_analyst"
+    ],
+    "requests.submit": [],
+    "requests.verify": [
+      "engineering_administration"
+    ],
+    "requests.decide": [
+      "engineering_manager"
+    ],
+    "projects.view": [
+      "engineering_manager",
+      "project_leader",
+      "project_member",
+      "engineering_administration",
+      "engineering_fixed_asset",
+      "engineering_analyst"
+    ],
+    "projects.register": [
+      "engineering_administration"
+    ],
+    "projects.assign": [
+      "engineering_manager"
+    ],
+    "projects.plan": [
+      "project_leader",
+      "engineering_manager"
+    ],
+    "projects.scope_confirm": [],
+    "projects.progress.publish": [
+      "project_leader"
+    ],
+    "projects.close.submit": [
+      "project_leader"
+    ],
+    "projects.close.approve": [
+      "engineering_manager"
+    ],
+    "wbs.manage": [
+      "project_leader",
+      "engineering_manager"
+    ],
+    "tasks.manage": [
+      "project_leader",
+      "engineering_manager"
+    ],
+    "tasks.update_own": [
+      "project_member",
+      "project_leader",
+      "engineering_manager"
+    ],
+    "tasks.verify": [
+      "project_leader",
+      "engineering_manager"
+    ],
+    "budget.view": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_administration",
+      "engineering_fixed_asset",
+      "engineering_analyst"
+    ],
+    "budget.draft": [
+      "project_leader"
+    ],
+    "budget.submit": [
+      "project_leader"
+    ],
+    "budget.review": [
+      "engineering_analyst"
+    ],
+    "budget.approve": [
+      "engineering_manager"
+    ],
+    "annual_budget.manage": [
+      "engineering_manager"
+    ],
+    "annual_budget.review": [
+      "engineering_analyst"
+    ],
+    "spp.view": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_administration",
+      "engineering_analyst"
+    ],
+    "spp.record": [
+      "engineering_administration"
+    ],
+    "spp.revise": [
+      "engineering_administration"
+    ],
+    "spp.submit_external": [
+      "engineering_administration"
+    ],
+    "procurement.follow_up": [
+      "engineering_analyst"
+    ],
+    "po.view": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_administration",
+      "engineering_fixed_asset",
+      "engineering_analyst"
+    ],
+    "po.record": [
+      "engineering_analyst"
+    ],
+    "po.revise": [
+      "engineering_analyst"
+    ],
+    "delivery.track": [
+      "engineering_analyst"
+    ],
+    "receipts.record": [
+      "project_member"
+    ],
+    "receipts.verify": [
+      "project_leader"
+    ],
+    "receipts.documents": [
+      "engineering_administration"
+    ],
+    "cost.view": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_analyst"
+    ],
+    "cost.analyze": [
+      "engineering_analyst"
+    ],
+    "cost.exception_ack": [
+      "engineering_manager"
+    ],
+    "assets.view": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_administration",
+      "engineering_fixed_asset",
+      "engineering_analyst"
+    ],
+    "assets.manage": [
+      "engineering_fixed_asset"
+    ],
+    "assets.verify": [
+      "engineering_fixed_asset"
+    ],
+    "testing.record": [
+      "project_leader",
+      "project_member"
+    ],
+    "testing.verify": [
+      "project_leader"
+    ],
+    "uat.accept": [],
+    "punch_list.manage": [
+      "project_leader"
+    ],
+    "punch_list.resolve": [
+      "project_member"
+    ],
+    "bast.view": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_administration",
+      "engineering_fixed_asset"
+    ],
+    "bast.submit": [
+      "project_leader"
+    ],
+    "bast.prepare": [
+      "engineering_administration"
+    ],
+    "bast.verify": [
+      "project_leader"
+    ],
+    "bast.release": [
+      "engineering_manager"
+    ],
+    "bast.accept": [],
+    "bast.sign": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_fixed_asset"
+    ],
+    "bast.upload": [
+      "engineering_administration"
+    ],
+    "bast.archive": [
+      "engineering_administration"
+    ],
+    "reports.view": [
+      "engineering_manager",
+      "project_leader",
+      "project_member",
+      "engineering_administration",
+      "engineering_fixed_asset",
+      "engineering_analyst"
+    ],
+    "documents.manage": [
+      "project_leader",
+      "engineering_administration",
+      "engineering_fixed_asset"
+    ],
+    "audit.business.view": [
+      "engineering_manager",
+      "engineering_analyst"
+    ],
+    "notifications.own": [
+      "administrator",
+      "engineering_manager",
+      "project_leader",
+      "project_member",
+      "engineering_administration",
+      "engineering_fixed_asset",
+      "engineering_analyst",
+      "client"
+    ],
+    "po.approve": [
+      "engineering_manager"
+    ],
+    "costs.view": [
+      "engineering_manager",
+      "engineering_analyst",
+      "project_leader"
+    ],
+    "assets.allocate": [
+      "engineering_fixed_asset"
+    ],
+    "assets.costs.view": [
+      "engineering_fixed_asset",
+      "engineering_manager",
+      "engineering_analyst",
+      "project_leader"
+    ],
+    "closeout.view": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_analyst",
+      "engineering_administration",
+      "engineering_fixed_asset",
+      "project_member"
+    ],
+    "closeout.submit": [
+      "project_leader"
+    ],
+    "closeout.decide": [
+      "engineering_manager"
+    ],
+    "closeout.followup": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_analyst",
+      "engineering_administration",
+      "engineering_fixed_asset",
+      "project_member"
+    ],
+    "ope.create": [
+      "client"
+    ],
+    "ope.view_own": [
+      "client"
+    ],
+    "ope.update_own": [
+      "client"
+    ],
+    "ope.submit": [
+      "client"
+    ],
+    "ope.view_assigned": [
+      "engineering_manager",
+      "project_leader",
+      "project_member",
+      "engineering_administration",
+      "engineering_analyst",
+      "engineering_fixed_asset"
+    ],
+    "ope.review": [
+      "engineering_manager"
+    ],
+    "ope.delegate": [
+      "engineering_manager"
+    ],
+    "projects.approve": [
+      "engineering_manager"
+    ],
+    "projects.create_draft": [
+      "engineering_manager",
+      "project_leader"
+    ],
+    "ope_bast.view": [
+      "engineering_manager",
+      "project_leader",
+      "project_member",
+      "engineering_administration",
+      "engineering_analyst",
+      "engineering_fixed_asset"
+    ],
+    "ope_bast.upload": [
+      "engineering_manager",
+      "project_leader",
+      "project_member",
+      "engineering_administration",
+      "engineering_analyst",
+      "engineering_fixed_asset"
+    ],
+    "spp.impact.review": [
+      "engineering_administration"
+    ],
+    "rab.view": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_administration",
+      "engineering_analyst"
+    ],
+    "rab.manage": [
+      "engineering_manager",
+      "project_leader",
+      "engineering_administration",
+      "engineering_analyst"
+    ],
+    "spp.approve": [
+      "engineering_manager"
+    ]
+  }
+}

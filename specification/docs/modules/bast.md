@@ -1,0 +1,12 @@
+# M09 — Testing, UAT & BAST
+
+PIC: Leader, Member, EA, Manager, Client, FA.
+
+Testing criteria from confirmed scope; record test date, result, evidence, verifier. Client UAT accept/fail; failed creates punch list severity, owner, due date, correction proof, verification. Critical defect blocks handover; default full handover only (D17). Leader requests, EA drafts BAST from project/request/scope/result, dates, asset info, warranty, attachments, named Engineering and Client representatives; Leader verify, Manager approve release, Client review/accept or return with reason. BAST number unique, template version and exact canonical PDF hash immutable after release. Do not include internal budget/PO. Acceptance separate from signature.
+
+Two exclusive finalization paths, selected per released version before signing. (A) In-app electronic acceptance/signing: authorized named signer sees exact PDF, explicit consent text and purpose, step-up authentication (no signature image as sole evidence), capture identity/designation, timestamp, consent version, document SHA-256 and request/audit ID. Both required signers independently sign same immutable version; produce final evidence package and signed artifact with hash. This is internal electronic evidence, not certified cryptographic digital signature; if legally required integrate authorized PSrE and verify certificate/time/signature chain per approved SOP. Do not claim scanned/stamped signature is certified. (B) Upload signed PDF: EA or authorized Client uploads document with required parties, MIME/size/security and version comparison; EA verifies signatures/completeness and source version, record verifier and hash. Upload alone is not automatically accepted/signed. No mixing methods after first signer; abandon version with reason and re-release if method changes.
+
+Return/reject creates revised version with reapproval and invalidates previous pending signatures; preserve history. After all required signers or verified signed PDF, archive immutable private file and notify parties; project Handed Over. BAST correction formal supersession, never overwrite. Client can download authorized final PDF. Closing separate: Leader submit, Analyst reconcile SPP/PO/cost, EA docs, FA assets, Manager approve or return. Dependencies: M02/M03/M04/M06/M08 where relevant.
+
+## Acceptance
+AC18, AC19, AC20, AC21. See [acceptance criteria](../ACCEPTANCE_CRITERIA.md) and [workflow](../BUSINESS_WORKFLOW.md). Implement only approved policy; unresolved decisions in [decision register](../DECISIONS.md).

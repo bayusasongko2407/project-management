@@ -1,0 +1,10 @@
+# Master Satuan Material · 20 Desember 2026
+
+Sesi `20261220T051054Z-fc01cc96`, versi `2026.12.20-material-units1`. Administrator berizin mengelola kode, nama, kelompok, urutan dan status melalui **Konfigurasi → Satuan Material**. Simpan/hapus menggunakan versi konfigurasi dan alasan, serta tercatat pada audit sistem. Satuan yang pernah dipakai dalam versi RAB hanya dapat dinonaktifkan.
+
+Form RAB memilih dari satuan aktif. Untuk item lama, form tetap menampilkan dan dapat mempertahankan nilai tersimpan. Riwayat RAB/SPP menyimpan kode yang digunakan pada saat pencatatan. Validasi server dan perubahan master memakai kunci transaksi yang sama sehingga penonaktifan/penghapusan juga berlaku untuk permintaan yang bersaing. Master memakai tabel pengaturan yang sudah ada, dengan enam pilihan awal. Tidak ada migrasi, perubahan akun, atau mutasi data trial.
+
+- PASS regresi MariaDB privat: 37 tes, 1.316 assertion, meliputi izin, versi stale, kode duplikat, penambahan, perubahan nama, penonaktifan, aktivasi ulang, penghapusan satuan terpakai/tersedia, serta histori RAB.
+- PASS build aktif ke `public/build`, TypeScript, lint/format 92 file, 79 cek SSR/helper, Pint dan kontrak 235 operasi/1.724 referensi. PHP CLI cache menampilkan versi rilis. Pembacaan konfigurasi trial menunjukkan enam pilihan satuan aktif awal.
+- PASS 4 skenario Playwright Chromium loopback dengan MariaDB dan akun fixture terisolasi. Administrator menambah dan mengubah satuan pada desktop. Leader menyimpan satuan dari dropdown RAB pada ponsel 390×844. Penghapusan satuan terpakai ditolak dan penonaktifan berhasil. Satuan nonaktif hilang dari form baru dan tetap terlihat pada edit item lama. Percobaan browser awal berhenti pada pencari elemen yang terlalu sempit atau ambigu; ulangan dengan locator yang sesuai lulus.
+- Penguatan berasal dari rekomendasi E-SPPB di luar baseline v2. Progres tetap 79/90 (87,8%) keseluruhan, 79/86 (91,9%) aktif. Suite penuh dan UAT formal tidak dijalankan pada sesi ini. Snapshot Share asli belum tersedia.

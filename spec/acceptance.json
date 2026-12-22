@@ -1,0 +1,147 @@
+[
+  {
+    "id": "AC01",
+    "criterion": "Given inactive/revoked account, when any protected route called, then deny; public registration absent; eight roles seeded exactly.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC02",
+    "criterion": "Given Client A or Member, when another project ID/list/export/attachment requested, then no row/field/count leak; ADM has no business approval bypass.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC03",
+    "criterion": "Given invalid or executable file, reject/quarantine; valid private document only downloadable with policy; audit excludes secrets.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC04",
+    "criterion": "Given Client request incomplete, return with reason; resubmit preserves history; approved request not equivalent to budget approval.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC05",
+    "criterion": "Given concurrent project registration same request, only one project; reassigned Leader loses old scope immediately.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC06",
+    "criterion": "Given cyclic WBS/task or cross-project relation, reject; verified progress weighted only leaf tasks; no cost dependency.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC07",
+    "criterion": "Given approved RAB, direct edit rejected; approved revision produces new version/delta and previous snapshot persists; self-approval denied.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC08",
+    "criterion": "Given annual capped ceiling 1000, allocations 900 and actual 350, unallocated 100, annual available 650, project remaining 550; rollup current 900, available 550.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC09",
+    "criterion": "Given two simultaneous capped allocations exceeding ceiling together, one rejected or deferred; no over-allocation.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC10",
+    "criterion": "Given EA SPP with required fields, register without approval; handoff date triggers Analyst queue once; missing dates/invalid code reject.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC11",
+    "criterion": "Given one SPP with multiple items and split PO, derive waiting/partial/full by allocation; edits below allocated qty require correction; no mixed-unit quantity total.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC12",
+    "criterion": "Given official PO across SPP/projects, allocation amounts and qty reconcile; duplicate number and inconsistent allocation blocked; scopes mask other projects.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC13",
+    "criterion": "Given budget 500, PO 120 → actual 120, available 380; receipt does not change; revision 130 → actual 130; cancel valid → actual 0; no double count.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC14",
+    "criterion": "Given official PO 550 and budget 500, record fact with available -50, alert & exception; no automatic budget increase; rollback all on simulated DB error.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC15",
+    "criterion": "Given partial delivery then return, verified qty updates outstanding; excessive qty rejected or authorized exception; actual remains PO basis.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC16",
+    "criterion": "Given SPP estimate 200, PO 120 for 100 estimate, exposure 220, actual 120, available 380, forecast available 280; missing estimate flagged; zero budget utilization null.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC17",
+    "criterion": "Given FA allocate more than eligible PO, reject; revision creating mismatch flags reconciliation; non-project assets not accessible/created.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC18",
+    "criterion": "Given UAT failed or critical punch list open, BAST release blocked; N/A asset has reason; successful UAT and fixes allow readiness.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC19",
+    "criterion": "Given in-app path, wrong signer/hash or stale version denied; both designated signers with consent and step-up; immutable evidence; no certified claim.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC20",
+    "criterion": "Given upload path, invalid or unsigned/unverified PDF cannot archive; verified correct version archives private; changed BAST invalidates pending signatures.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC21",
+    "criterion": "Given archived BAST, project Handed Over not Closed; unresolved commitments/docs/assets block closing until reconciled/disposed; Manager approves.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC22",
+    "criterion": "Given cross-role dashboard, export and list totals match scope; KPI aging uses cutoff and unit-safe denominator.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC23",
+    "criterion": "Given repeated job/retry, one notification per recipient/event; correct next-follow-up due; no automatic external Procurement action.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC24",
+    "criterion": "Given same business action web cookie and mobile token, same authorization and result; unauthorized 401/403/404; CSRF enforced for browser.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC25",
+    "criterion": "Given retry same idempotency key/payload, one mutation and same response; key reused with different payload 409; stale version 409.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC26",
+    "criterion": "Given breaking v1 response change or undocumented route, CI fails; generated spec matches live schema; old client tests pass; no fake contract.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC27",
+    "criterion": "Given clean checkout and actual locks, composer/npm install, lint, type check, build, MariaDB integration pass without bypass flags; PHP FPM smoke pass.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC28",
+    "criterion": "Given backup, restore isolated DB/files and verify ledger and signed file hash; no debug/MCP/public storage in prod; TLS and access checks.",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "AC29",
+    "criterion": "Given staging on target runtime, measure representative list and build resource usage; record failures/limits, no deployment if critical gate fails.",
+    "status": "NOT_RUN"
+  }
+]

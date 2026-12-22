@@ -1,0 +1,57 @@
+{
+  "release": "2026.12.14-cost1",
+  "date": "2026-12-14",
+  "database": {
+    "engine": "MariaDB 10.11.10",
+    "isolation": "disposable private native socket-only instance",
+    "original_bootstrap_and_guard": true
+  },
+  "phpunit": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 175,
+    "passed": 175,
+    "assertions": 2663,
+    "duration_ms": 169840
+  },
+  "frontend": {
+    "build_seconds": 3.34,
+    "typescript": "passed",
+    "format_lint_files": 100,
+    "warnings": 0,
+    "url_react_ssr_checks": 20
+  },
+  "contract": {
+    "operations": 150,
+    "local_references": 1419,
+    "status": "passed"
+  },
+  "session_helper": {
+    "tests": 15,
+    "duration_seconds": 2.734,
+    "status": "passed"
+  },
+  "php_lint_files": 20,
+  "pint_files": 18,
+  "trial_read_only_counts": {
+    "users": 6,
+    "projects": 1,
+    "requests": 1,
+    "migrations": 30,
+    "cost_schema_available": false
+  },
+  "shared_migrations_run": false,
+  "browser_run": false,
+  "php_fpm_run": false,
+  "roadmap": {
+    "completed": 25,
+    "total": 44
+  },
+  "scope_limits": [
+    "Value/FX revisions on existing allocations; quantity/composition changes use cancellation and replacement document",
+    "Current reports only; historical as-of not implemented",
+    "Project-wide critical NCR hold; BAST final outside scope",
+    "Manual trial schema/permissions not applied",
+    "Original conversation snapshot pending manual Share/export"
+  ]
+}

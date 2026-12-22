@@ -1,0 +1,22 @@
+﻿task_code,wbs_code,wbs_parent_code,wbs_parent_title,title,responsible_function,assignee_id,start_date,due_date,weight_percent,predecessor_codes
+T01,1.1,1,Engineering & Preparation,T01 – Survei lokasi dan identifikasi kebutuhan,Engineering,24,2026-12-15,2026-12-18,5.00,
+T02,1.2,1,Engineering & Preparation,T02 – Finalisasi spesifikasi teknis mesin,Engineering,24,2026-12-19,2026-12-23,3.00,T01
+T03,1.3,1,Engineering & Preparation,T03 – Finalisasi layout dan kebutuhan utilitas,Engineering,24,2026-12-19,2026-12-23,2.00,T01
+T04,2.1,2,Procurement,T04 – Permintaan dan evaluasi penawaran supplier,Purchasing,24,2026-12-24,2026-12-28,5.00,"T02,T03"
+T05,2.2,2,Procurement,T05 – Penerbitan Purchase Order (PO),Purchasing,24,2026-12-29,2026-12-30,10.00,T04
+T06,2.3,2,Procurement,T06 – Monitoring persiapan mesin dan peralatan pendukung,Purchasing,24,2026-12-31,2027-01-13,20.00,T05
+T07,2.4,2,Procurement,T07 – Pemeriksaan kesiapan mesin sebelum pengiriman,Engineering,24,2027-01-14,2027-01-15,5.00,T06
+T08,3.1,3,Delivery & Site Preparation,T08 – Pengiriman dan penerimaan mesin,Logistics,24,2027-01-16,2027-01-20,10.00,T07
+T09,3.2,3,Delivery & Site Preparation,T09 – Persiapan area instalasi,Engineering,24,2027-01-16,2027-01-20,3.00,T03
+T10,3.3,3,Delivery & Site Preparation,"T10 – Persiapan jaringan listrik, pneumatik dan utilitas",Maintenance,24,2027-01-16,2027-01-20,2.00,T03
+T11,4.1,4,Installation,T11 – Positioning dan leveling mesin,Engineering,24,2027-01-21,2027-01-21,3.00,"T08,T09"
+T12,4.2,4,Installation,T12 – Instalasi mekanikal mesin dan peralatan pendukung,Mechanical,24,2027-01-22,2027-01-22,4.00,T11
+T13,4.3,4,Installation,T13 – Instalasi elektrikal dan utilitas,Electrical,24,2027-01-23,2027-01-24,4.00,"T10,T12"
+T14,4.4,4,Installation,T14 – Integrasi mesin dengan Line BNSKA R&G,Engineering,24,2027-01-25,2027-01-25,4.00,T13
+T15,5.2,5,Testing & Commissioning,T15 – Pemeriksaan keselamatan sebelum pengujian,HSE,24,2027-01-26,2027-01-26,2.00,T14
+T16,5.1,5,Testing & Commissioning,T16 – Function test mesin packing ICA,Engineering,24,2027-01-27,2027-01-27,3.00,T15
+T17,5.3,5,Testing & Commissioning,T17 – Trial produksi dan performance test,Production & QC,24,2027-01-28,2027-01-28,5.00,T16
+T18,5.4,5,Testing & Commissioning,T18 – Penyelesaian punch list dan pengujian ulang,Engineering,24,2027-01-29,2027-01-30,3.00,T17
+T19,5.5,5,Testing & Commissioning,T19 – Training operator dan maintenance,Supplier,24,2027-01-29,2027-01-30,2.00,T17
+T20,6.1,6,Project Handover,"T20 – Penyerahan dokumen teknis, manual dan garansi",Engineering,24,2027-01-31,2027-01-31,2.00,"T18,T19"
+T21,6.2,6,Project Handover,T21 – Final acceptance dan penandatanganan BAST,Project Leader,24,2027-01-31,2027-01-31,3.00,T20

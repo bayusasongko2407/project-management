@@ -1,0 +1,9 @@
+# ADR-011 Penerimaan dan retur barang per alokasi PO
+
+Alur development mengikuti pembagian peran yang diusulkan pada D12. Project Member yang terdaftar mencatat penerimaan atau retur pada proyeknya. Project Leader yang ditugaskan memverifikasi atau menolak dokumen yang dibuat orang lain. Engineering Administration dapat menambah lampiran arsip setelah verifikasi. Engineering Analyst memantau saldo pengiriman. Peran proyek membaca data teknis sesuai penugasan. Hak membaca dokumen mengikuti cakupan induk pada setiap daftar dan unduhan.
+
+Satu dokumen dapat mencakup beberapa alokasi dari satu PO untuk satu proyek. Nomor unik dalam kombinasi proyek dan PO setelah normalisasi kapitalisasi dan spasi. Input mencakup tanggal, kuantitas, kondisi per item, dan bukti privat yang dipindai. Tanggal harus berada antara tanggal terbit PO dan hari pencatatan di Asia/Jakarta. Bukti disimpan bersamaan dengan dokumen dan item. Kunci idempotensi mencakup isi dokumen, nama berkas, dan data formulir.
+
+Penerimaan berstatus menunggu verifikasi saat dicatat. Leader mengirim keputusan dengan versi terkini. Jika ditolak, alasan wajib dicatat dan dokumen tetap berada dalam riwayat. Hanya penerimaan dan retur terverifikasi yang mengubah saldo. Server memeriksa sisa kuantitas pada pencatatan dan kembali pada verifikasi, dengan kunci baris proyek. Beberapa dokumen dapat menunggu verifikasi bersamaan. Dokumen yang melebihi sisa saat ditinjau dapat ditolak dengan alasan.
+
+Retur merujuk penerimaan terverifikasi dari proyek dan PO yang sama. Tanggal dan kuantitas diperiksa terhadap dokumen asal, termasuk retur terdahulu. Verifikasi retur mengembalikan kuantitas ke sisa pengiriman. Tampilan PO bersama hanya menunjukkan alokasi teknis proyek yang dipilih. Kuantitas ditampilkan per item dan satuan. Dasar biaya tetap PO sesuai D04. Posting finansial dan kebijakan revisi atau pembatalan PO menunggu D16.

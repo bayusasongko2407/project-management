@@ -1,0 +1,68 @@
+HASIL PEMERIKSAAN ENGIBOARD — WORK MANAGEMENT
+16 Desember 2026
+Sesi 20261216T065300Z-e63e7db4
+
+HASIL TES OPERATOR DI AAPANEL
+
+Status: GAGAL. Runner mencapai instance MariaDB privat yang memiliki
+socket tersendiri. Perintah terminal terpecah setelah tests/Feature/,
+sehingga PHPUnit menjalankan seluruh suite fitur. Perintah berikutnya
+ditolak shell dengan pesan "No such file or directory".
+
+Ringkasan aktual: 201 tes, 1.550 assertion, 24 error, 77 failure.
+
+Tes WorkManagement menunjukkan SQLSTATE[42S22], yaitu kolom
+attachment_policy_version tidak ditemukan pada engineering_documents
+ketika API membaca daftar dan menyimpan lampiran. Keluaran juga
+memperlihatkan dua tes WorkspaceUx lama mengharapkan 200 atau 404,
+sementara batas akses Client saat ini mengembalikan 403. Penyebab kolom
+hilang pada run operator belum terkonfirmasi. Jumlah kegagalan di atas
+berasal dari suite fitur secara keseluruhan.
+
+PERUBAHAN DAN PEMERIKSAAN CODEX
+
+Runner kini menjalankan pemeriksaan migrasi dan kolom wajib pada
+instance privat sebelum PHPUnit. Fixture WorkManagement juga memeriksa
+kolom setelah schema di-refresh. Jika tahap ini gagal, pesan muncul lebih
+awal daripada error berulang dari API.
+
+PASS: sintaks PHP runner dan fixture, 6 tes dengan 188 assertion pada
+SQLite in-memory, serta checksum manifest source.
+BLOCKED: pengulangan MariaDB dari terminal Codex ditolak saat bind
+Unix socket. Verifikasi target MariaDB dan aaPanel masih terbuka.
+
+TES ULANG TERARAH
+
+Di terminal aaPanel atau SSH, masuk ke /www/wwwroot/project-management
+dan jalankan perintah ini dalam satu baris:
+
+/www/server/php/83/bin/php scripts/test-mariadb.php --report --filter=WorkManagementTest --stop-on-failure --stop-on-error --colors=never
+
+Terminal mencetak lokasi file TXT dan status akhir. Laporan menyimpan
+keluaran lengkap migrasi dan tes. Runner memakai
+instance MariaDB privat yang terpisah. Pembersihan atau migrasi database
+engineering_test utama belum diperlukan.
+
+Rujukan: docs/MARIADB_ACCEPTANCE.md dan docs/VIBE_IMPLEMENTATION.md.
+
+
+HASIL LAPORAN OPERATOR BERIKUTNYA
+
+Status: GAGAL. Laporan berisi 209 tes, 1.447 assertion, 30 error dan
+73 failure. Run tersebut masih mencakup suite penuh. MariaDB melaporkan
+rollback gagal karena indeks work_followup_obligation_status dipakai
+foreign key. Kegagalan tersebut dapat meninggalkan fixture dengan
+schema parsial pada suite penuh. Ada juga benturan tahun pendanaan pada
+fixture historis dan kegagalan ekspektasi izin legacy.
+
+Indeks migration follow-up diperbaiki dengan mengawali kolom
+obligation_key. Indeks FK closeout_id tetap terpisah. Sintaks PHP lulus.
+Verifikasi rollback ulang pada MariaDB masih menunggu run operator.
+
+Perintah dipersingkat. --report tanpa opsi lain menjalankan WorkManagementTest:
+
+/www/server/php/83/bin/php scripts/test-mariadb.php --report
+
+Laporan kini mencatat argumen PHPUnit yang dipakai, plus lokasi file
+dan kode keluar di terminal. Jalur pembuatan laporan saat gagal startup
+sudah diperiksa. Database trial utama belum diubah.

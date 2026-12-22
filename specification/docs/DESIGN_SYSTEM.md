@@ -1,0 +1,11 @@
+# UI/UX design system
+WorkDo Dash SaaS only visual inspiration (sidebar, KPI, tables); no asset/branding/template copy. Preserve official shadcn component primitive and tokens. UI Bahasa Indonesia; code/API English. Desktop sidebar collapsible, mobile drawer; topbar breadcrumbs, notification bell, profile, context actions. One consistent spacing/type/token scale, light/dark if starter supports, semantic status text plus icon not color alone. Accessible keyboard navigation, focus, labels, contrast, errors, table responsive and screen-reader semantics. Confirm dangerous operations with reason; no fake controls.
+
+## Navigation per permission
+Dashboard / Pekerjaan Saya / Persetujuan / Notifikasi; Permintaan Klien; Proyek (Survey, WBS, Tugas, Milestone, Progress); Anggaran (Tahunan, RAB, Revisi, Monitoring); SPP & PO (SPP, Follow-up, PO, Pengiriman, Penerimaan); Aset Proyek; Pengujian & UAT; BAST & Closing; Laporan; Administrasi (Users, Roles, Master, Audit, API access). Only allowed routes, direct URL protected server-side.
+
+## Role landing
+Administrator: system/account/API device health. Manager: portfolio, pending approvals, annual/project actual PO, risk, overdue. Leader: assigned project, WBS, schedule, material needs, BAST readiness. Member: my tasks, progress, receipts. EA: new request, missing fields, SPP unsubmitted, BAST drafts. Analyst: outstanding SPP, follow-up due, PO actual, overbudget, delivery delays. FA: asset verification and handover queue. Client: own requests, published project progress, UAT and BAST acceptance only. All KPI drill-down respects same scope.
+
+## Reusable patterns
+List server pagination/filter/search/sort with URL state, loading skeleton, no data/no permission/error and retry. Form field-level errors, unsaved changes and double-submit prevention; server response authoritative. Project detail tabs: overview, planning, budget, SPP/PO, tasks, assets, UAT, BAST; hide unauthorized. SPP form header + dynamic item table. PO allocation UI per SPP item shows remaining qty/budget code; preview cost then server validate. BAST preview exact version before signing, upload progress, status history. Financial values display IDR locale, no float business logic. Date-only display local, timestamp Asia/Jakarta. Reports accessible summary plus charts with table alternative.

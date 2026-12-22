@@ -1,0 +1,2 @@
+# ADR-002 — PO-based Actual Cost
+Status: user basis confirmed; posting details proposed. Actual is operational PO amount after posting, not payment or accounting recognition. Formal PO commitment overlaps actual; no double deduction. SPP estimates exposure only proposed. Ledger append-only delta from official revisions/cancellations. Consequence: receipt and asset allocation never add actual; direct expense policy D20 unresolved. See D04/D09/D10/D16.

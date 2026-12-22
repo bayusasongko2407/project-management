@@ -1,0 +1,40 @@
+# Template proyek Engiboard; belum dimuat Codex dari direktori docs/.
+# Aktivasi dan hasil pemeriksaan: ../CODEX_MCP_SETUP.md
+# Gabungkan tabel yang belum ada ke .codex/config.toml; jangan timpa konfigurasi.
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp/oauth"
+enabled = true
+startup_timeout_sec = 40
+tool_timeout_sec = 60
+
+[mcp_servers.playwright]
+cwd = "/www/wwwroot/project-management"
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+command = "/www/server/nodejs/v24.14.0/bin/npx"
+args = ["-y", "@playwright/mcp@0.0.88", "--executable-path", "/home/indosoftpedia/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome", "--headless", "--isolated", "--sandbox", "--no-webmcp", "--output-dir", "/www/wwwroot/project-management/storage/app/private/playwright-mcp"]
+
+[mcp_servers.playwright.env]
+npm_config_cache = "/home/indosoftpedia/.cache/engiboard-browser-npm"
+
+[mcp_servers.chrome-devtools]
+cwd = "/www/wwwroot/project-management"
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+command = "/www/server/nodejs/v24.14.0/bin/npx"
+args = ["-y", "chrome-devtools-mcp@1.17.0", "--headless", "--isolated", "--executablePath", "/home/indosoftpedia/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome", "--no-usage-statistics", "--no-performance-crux", "--redact-network-headers", "--no-file-navigations", "--workspace", "/www/wwwroot/project-management/storage/app/private/chrome-devtools-mcp"]
+
+[mcp_servers.chrome-devtools.env]
+npm_config_cache = "/home/indosoftpedia/.cache/engiboard-browser-npm"
+
+[mcp_servers.laravel-boost]
+command = "/www/server/php/83/bin/php"
+args = ["/www/wwwroot/project-management/artisan", "boost:mcp"]
+cwd = "/www/wwwroot/project-management"
+# Aktifkan sesudah instalasi, quality gate dan pemeriksaan katalog tool.
+enabled = false
+# Dokumentasi saja pada awal aktivasi; jangan membuka data trial/Tinker.
+enabled_tools = ["search-docs"]
+startup_timeout_sec = 60
+tool_timeout_sec = 120
